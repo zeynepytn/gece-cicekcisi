@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gece Çiçekçisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* overflow-x: hidden sticky sabitlemeyi bozuyordu; clip bozmaz */
+    html, body { overflow-x: clip; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(ellipse 70% 60% at 15% 10%, rgba(255, 214, 170, .35), transparent 70%),
+        radial-gradient(ellipse 60% 60% at 90% 90%, rgba(244, 160, 190, .35), transparent 70%),
+        linear-gradient(160deg, #FCE4EC 0%, #F8D7E3 50%, #FBE9EF 100%);
+      background-attachment: fixed;
+    }
+
+    /* ================= Giriş ekranı ================= */
+    .giris {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Font eşleştirme: GECE → Cinzel (klasik serif) · Çiçekçisi → Great Vibes (zarif el yazısı) */
+    .marka {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #6E1F3B;
+      text-align: center;
+      padding: 0 1rem;
+      line-height: 1;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, .85), 0 0 40px rgba(255, 240, 245, .9);
+    }
+    .marka-ust {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.6rem, 7.5vw, 5.6rem);
+      letter-spacing: .34em;
+      margin-right: -.34em;          /* son harften sonraki boşluğu dengeler, yazı tam ortalanır */
+    }
+    .marka-alt {
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      font-size: clamp(4.2rem, 13vw, 9.6rem);
+      letter-spacing: .01em;
+      margin-top: -.34em;            /* GECE'nin üzerine hafifçe biner */
+    }
+    /* Okunabilirlik için yazının arkasında yumuşak bir ışık halesi */
+    .marka::before {
+      content: "";
+      position: absolute;
+      inset: -35% -25%;
+      z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(255, 244, 248, .8) 0%, rgba(255, 240, 245, .45) 40%, transparent 70%);
+      opacity: 0;
+      animation: hale 2.5s ease .2s forwards;
+    }
+    @keyframes hale { to { opacity: 1; } }
+
+    /* ---------- Giriş: alacakaranlık bahçesi ---------- */
+    .giris-ic { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 6vh; }
+    @keyframes sonraGel { to { opacity: 1; transform: none; } }
+    @keyframes belirYavas { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Gökyüzü: üstte lavanta-arduvaz, ufukta pembe sis (önce bu belirir: 0.8s) */
+    .gok {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 42% 30% at 50% 50%, rgba(255, 236, 242, .8), rgba(255, 228, 236, .35) 45%, transparent 72%),
+        linear-gradient(180deg, #4A3D58 0%, #6E5873 18%, #9C7891 40%, #C59AAE 62%, #E4BCC9 82%, #F6D8E1 100%);
+      animation: belirYavas .8s ease both;
+    }
+    .bulut {
+      position: absolute;
+      left: var(--x); top: var(--y);
+      width: var(--w); height: calc(var(--w) * .28);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 232, 240, var(--o)) 0%, rgba(255, 226, 236, calc(var(--o) * .5)) 40%, transparent 70%);
+      filter: blur(8px);
+      animation: bulutKay var(--s) ease-in-out infinite alternate;
+    }
+    @keyframes bulutKay { to { translate: 6vw 0; } }
+
+    /* Hilal: sağ üstte parlayan ay */
+    .ay {
+      position: absolute; z-index: 1; top: 11vh; right: 24vw;
+      width: clamp(70px, 8vw, 120px); aspect-ratio: 1; border-radius: 50%;
+      box-shadow: inset -14px 10px 0 0 #FBF3EA;
+      filter: drop-shadow(0 0 18px rgba(255, 244, 230, .95)) drop-shadow(0 0 50px rgba(255, 230, 220, .6));
+      rotate: -22deg;
+      opacity: 0; animation: sonraGel 2s ease .6s forwards, aySuzul 9s ease-in-out 3s infinite alternate;
+    }
+    @keyframes aySuzul { from { translate: 0 0; } to { translate: 0 -12px; } }
+
+    /* Kenarlardaki çiçek çerçeveleri: güller, okaliptüs, fenerler ve mumlar */
+    .cerceve {
+      position: absolute; z-index: 2; top: 0; bottom: 0;
+      width: min(36vw, 74vh);
+      background-size: auto 100%;
+      background-repeat: no-repeat;
+      opacity: 0; animation: belirYavas 1.2s ease .3s forwards;
+      pointer-events: none;
+    }
+    .cerceve.sol {
+      left: 0; background-image: url("img/giris-sol.jpg"); background-position: left center;
+      -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%);
+    }
+    .cerceve.sag {
+      right: 0; background-image: url("img/giris-sag.jpg"); background-position: right center;
+      -webkit-mask-image: linear-gradient(270deg, #000 55%, transparent 100%); mask-image: linear-gradient(270deg, #000 55%, transparent 100%);
+    }
+    /* Fener ve mumların titreyen sıcak ışığı */
+    .alev {
+      position: absolute; width: 14vh; height: 14vh; margin: -7vh 0 0 -7vh; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 140, .55) 0%, rgba(255, 190, 110, .2) 35%, transparent 68%);
+      mix-blend-mode: screen;
+      animation: titre var(--t, 2.6s) ease-in-out infinite alternate;
+    }
+    /* Lamba ışığının titreyen sıcak halesi */
+    .alev.buyuk { width: 30vh; height: 30vh; margin: -15vh 0 0 -15vh; background: radial-gradient(circle, rgba(255, 220, 150, .75) 0%, rgba(255, 190, 110, .28) 30%, transparent 65%); }
+    @keyframes titre { 0% { opacity: .55; scale: .92; } 40% { opacity: .9; scale: 1.04; } 70% { opacity: .65; scale: .97; } 100% { opacity: 1; scale: 1.06; } }
+
+    /* Ateş böcekleri: kenarlarda yukarı süzülen altın ışıklar */
+    .atesbocekleri { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+    .bocek {
+      position: absolute; left: var(--x); top: var(--y);
+      width: var(--b); height: var(--b); border-radius: 50%;
+      background: #FFE7A8;
+      box-shadow: 0 0 6px 2px rgba(255, 214, 120, .9), 0 0 16px 4px rgba(255, 200, 100, .45);
+      opacity: 0;
+      animation: bocekUc var(--s) ease-in-out var(--g) infinite, parla var(--p) ease-in-out var(--g) infinite alternate;
+    }
+    @keyframes bocekUc {
+      0%   { transform: translate(0, 0); }
+      50%  { transform: translate(var(--dx), calc(var(--dy) * .5)); }
+      100% { transform: translate(calc(var(--dx) * -.5), var(--dy)); }
+    }
+    @keyframes parla { 0% { opacity: 0; } 50% { opacity: .95; } 100% { opacity: .15; } }
+
+    /* ---------- Üst menü: yarı saydam şerit ---------- */
+    .ust {
+      position: absolute; z-index: 6; top: 0; left: 0; right: 0;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 1.2rem clamp(1.2rem, 4vw, 3.5rem);
+      color: #F7ECEF;
+      background: linear-gradient(180deg, rgba(40, 28, 48, .55), rgba(40, 28, 48, .25));
+      border-bottom: 1px solid rgba(255, 236, 242, .14);
+      backdrop-filter: blur(8px);
+      font-family: "Cinzel", serif; font-size: .78rem; letter-spacing: .2em;
+      opacity: 0; animation: sonraGel 1.2s ease .8s forwards;
+    }
+    .ust a { color: inherit; text-decoration: none; }
+    .ust-logo { display: flex; align-items: center; gap: .7rem; font-size: .95rem; letter-spacing: .16em; }
+    .ust-logo svg { width: 30px; height: 30px; color: #EBC9A8; }
+    .ust-orta { display: flex; gap: clamp(1.2rem, 2.6vw, 2.6rem); }
+    .ust-orta a { position: relative; padding-bottom: .3rem; }
+    .ust-orta a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #EBC9A8; transform: scaleX(0); transition: transform .4s ease; }
+    .ust-orta a:hover::after { transform: scaleX(1); }
+    .ust-sag { justify-self: end; display: flex; align-items: center; gap: 1.4rem; }
+    .ust-siparis {
+      padding: .65rem 1.4rem; border-radius: 999px;
+      border: 1px solid rgba(235, 201, 168, .75);
+      background: rgba(255, 240, 230, .08);
+      transition: background .3s ease, color .3s ease;
+    }
+    .ust-siparis:hover { background: #EBC9A8; color: #3E2A36; }
+
+    /* ---------- Başlık çevresi ---------- */
+    .sus { display: flex; align-items: center; gap: .9rem; color: #7a3a55; margin-bottom: 1.2rem; opacity: 0; transform: translateY(18px); animation: sonraGel 1.6s ease-out .9s forwards; }
+    .sus i { width: clamp(3rem, 9vw, 6rem); height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+    .sus i:last-child { background: linear-gradient(90deg, currentColor, transparent); }
+    .sus b { font-size: .9rem; font-weight: 400; }
+    .sus-dal { position: absolute; width: clamp(48px, 6vw, 80px); color: #7a3a55; opacity: 0; animation: belirYavas 2s ease 2.6s forwards; }
+    .sus-dal.sol { left: -1%; top: 46%; }
+    .sus-dal.sag { right: -1%; top: 44%; transform: scaleX(-1); }
+
+    .slogan {
+      margin-top: .6rem;
+      display: flex; align-items: center; gap: .8rem;
+      font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500;
+      font-size: clamp(1.2rem, 2vw, 1.6rem); color: #4E1E33;
+      text-shadow: 0 0 18px rgba(255, 240, 245, .9);
+      opacity: 0; transform: translateY(18px); animation: sonraGel 1.6s ease-out 2.4s forwards;
+    }
+    .slogan svg { width: 46px; height: 20px; color: #7a3a55; }
+    .teslimat {
+      margin-top: 1.3rem;
+      font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(1rem, 1.6vw, 1.22rem); color: #5c2236;
+      padding: .75rem 1.8rem; border-radius: 999px;
+      background: rgba(255, 246, 249, .45); border: 1px solid rgba(255, 255, 255, .7);
+      box-shadow: 0 10px 30px -12px rgba(92, 34, 54, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
+      backdrop-filter: blur(8px);
+      opacity: 0; transform: translateY(18px); animation: sonraGel 1.6s ease-out 2.7s forwards;
+    }
+    .kaydir {
+      position: absolute; z-index: 6; bottom: 3.5vh; left: 50%; translate: -50% 0;
+      display: flex; flex-direction: column; align-items: center; gap: .7rem;
+      font-family: "Cinzel", serif; font-size: .64rem; letter-spacing: .34em; color: #5c2236; text-decoration: none;
+      opacity: 0; animation: sonraGel 1.4s ease 3.2s forwards;
+    }
+    .kaydir i { position: relative; width: 1px; height: 46px; background: rgba(92, 34, 54, .25); overflow: hidden; }
+    .kaydir i::after { content: ""; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: #5c2236; animation: kaydirCizgi 2s ease-in-out infinite; }
+    @keyframes kaydirCizgi { to { top: 100%; } }
+
+    /* Fare ile hafif esinti: yapraklar ve ateş böcekleri imlece göre kayar */
+    .katman.arka, .atesbocekleri { translate: calc(var(--mx, 0) * -28px) calc(var(--my, 0) * -16px); transition: translate 1.2s cubic-bezier(.2, .7, .2, 1); }
+    .cerceve.sol { translate: calc(var(--mx, 0) * 8px) 0; transition: translate 1.4s ease; }
+    .cerceve.sag { translate: calc(var(--mx, 0) * 8px) 0; transition: translate 1.4s ease; }
+
+    @media (max-width: 900px) {
+      .ust { grid-template-columns: 1fr auto; padding: 1rem 1.1rem; font-size: .66rem; }
+      .ust-orta { display: none; }
+      .ust-logo { font-size: .8rem; }
+      .ust-sag { gap: .9rem; }
+      .ust-siparis { padding: .5rem .9rem; }
+      .cerceve { width: 30vw; opacity: .9; }
+      .ay { top: 13vh; right: 12vw; }
+      .sus-dal { display: none; }
+      .teslimat { max-width: 86vw; padding: .65rem 1.1rem; }
+      .kaydir { display: none; }
+    }
+
+    .marka span span {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(12px);
+      animation: belir 1.4s ease forwards;
+    }
+    @keyframes belir { to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+
+    /* ================= Katmanlar =================
+       Hepsi sabit, taşma gizli ve tıklama/kaydırmayı engellemez. */
+    .katman {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: var(--hs, 1);          /* vitrine inerken JS ile söner */
+      animation: katmanGel 2.5s ease .2s backwards;
+    }
+    @keyframes katmanGel { from { opacity: 0; } }
+    .katman.isik   { z-index: 1; }
+    .katman.bokeh  { z-index: 2; }
+    .katman.arka   { z-index: 3; perspective: 1000px; }
+    .katman.on     { z-index: 5; perspective: 1000px; }
+
+    /* ---------- Işık huzmeleri ---------- */
+    .huzme {
+      position: absolute;
+      top: -30vh;
+      left: var(--x);
+      width: var(--w);
+      height: 160vh;
+      background: linear-gradient(180deg, rgba(255, 236, 200, .0) 0%, rgba(255, 236, 200, .55) 35%, rgba(255, 220, 230, .35) 65%, rgba(255, 255, 255, 0) 100%);
+      transform: rotate(var(--aci));
+      transform-origin: top center;
+      opacity: var(--opak);
+      animation: huzme var(--sure) ease-in-out var(--gecikme) infinite alternate;
+      will-change: transform, opacity;
+    }
+    @keyframes huzme {
+      0%   { transform: rotate(var(--aci)) translateX(0);  opacity: calc(var(--opak) * .5); }
+      100% { transform: rotate(calc(var(--aci) + 4deg)) translateX(6vw); opacity: var(--opak); }
+    }
+
+    /* ---------- Bokeh parıltıları ---------- */
+    .parilti {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--boy);
+      height: var(--boy);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--renk) 0%, var(--renk2) 35%, transparent 70%);
+      opacity: 0;
+      animation:
+        parildaSuzul var(--sure) ease-in-out var(--gecikme) infinite alternate,
+        goz var(--kirp) ease-in-out var(--gecikme) infinite alternate;
+      will-change: transform, opacity;
+    }
+    @keyframes parildaSuzul {
+      0%   { transform: translate3d(0, 0, 0) scale(.85); }
+      100% { transform: translate3d(var(--dx), var(--dy), 0) scale(1.1); }
+    }
+    @keyframes goz {
+      0%   { opacity: calc(var(--opak) * .25); }
+      100% { opacity: var(--opak); }
+    }
+
+    /* ---------- Uçuşan yapraklar ---------- */
+    /* 1) Dış kutu: rüzgarda çapraz ve dalgalı yörünge */
+    .yaprak {
+      position: absolute;
+      top: 0;
+      left: var(--x);
+      width: var(--w);
+      height: var(--h);
+      opacity: 0;
+      animation: ucus var(--sure) linear var(--gecikme) infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes ucus {
+      0%   { transform: translate3d(0, -20vh, 0); opacity: 0; }
+      6%   { opacity: var(--opak); }
+      25%  { transform: translate3d(calc(var(--ruzgar) * .25 + var(--dalga)), 15vh, 0); }
+      50%  { transform: translate3d(calc(var(--ruzgar) * .5 - var(--dalga)), 50vh, 0); }
+      75%  { transform: translate3d(calc(var(--ruzgar) * .75 + var(--dalga)), 85vh, 0); }
+      92%  { opacity: var(--opak); }
+      100% { transform: translate3d(var(--ruzgar), 120vh, 0); opacity: 0; }
+    }
+
+    /* 2) Orta kutu: sallanma + altındaki yumuşak derinlik gölgesi */
+    .sallan {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: sallan var(--sallanma) ease-in-out infinite alternate;
+    }
+    @keyframes sallan {
+      0%   { transform: rotate(-30deg) translateX(calc(var(--salinim) * -1)); }
+      100% { transform: rotate(40deg)  translateX(var(--salinim)); }
+    }
+    .sallan::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      top: 22%;
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(120, 40, 70, .22) 0%, rgba(120, 40, 70, .08) 45%, transparent 70%);
+      transform: translate(10%, 14%);
+    }
+
+    /* 3) İç kutu: 3B dönüş ve kıvrılma */
+    .doku {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      -webkit-mask-size: 100% 100%;
+              mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+              mask-repeat: no-repeat;
+      animation: kivril var(--donus) ease-in-out infinite;
+    }
+    @keyframes kivril {
+      0%   { transform: rotateX(0deg)   rotateY(0deg)   rotateZ(0deg)   scaleX(1); }
+      25%  { transform: rotateX(70deg)  rotateY(40deg)  rotateZ(90deg)  scaleX(.8); }
+      50%  { transform: rotateX(160deg) rotateY(90deg)  rotateZ(180deg) scaleX(1); }
+      75%  { transform: rotateX(250deg) rotateY(140deg) rotateZ(270deg) scaleX(.75); }
+      100% { transform: rotateX(360deg) rotateY(180deg) rotateZ(360deg) scaleX(1); }
+    }
+    /* Kıvrımın ışığı: yaprağın üzerinde kayan parlaklık (kıvrımlı yüzey hissi) */
+    .doku::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, .45) 0%, rgba(255, 255, 255, 0) 38%, rgba(80, 20, 40, .18) 72%, rgba(255, 255, 255, .15) 100%);
+    }
+
+    /* Yaprak şekilleri (doku bu şeklin içinde görünür) */
+    .sekil-uzun {
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'><path d='M31 0 C50 14 62 46 52 76 C46 94 30 100 20 94 C6 84 0 56 8 32 C13 17 20 7 31 0Z'/></svg>");
+              mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'><path d='M31 0 C50 14 62 46 52 76 C46 94 30 100 20 94 C6 84 0 56 8 32 C13 17 20 7 31 0Z'/></svg>");
+    }
+    .sekil-genis {
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'><path d='M38 2 C58 0 78 22 78 48 C78 74 62 96 42 98 C22 100 4 82 2 56 C0 30 16 4 38 2Z M38 2 C42 8 46 10 52 9'/></svg>");
+              mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'><path d='M38 2 C58 0 78 22 78 48 C78 74 62 96 42 98 C22 100 4 82 2 56 C0 30 16 4 38 2Z M38 2 C42 8 46 10 52 9'/></svg>");
+    }
+    .sekil-kalp {
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'><path d='M50 88 C20 70 0 48 4 26 C8 6 30 0 42 12 C46 16 48 20 50 24 C52 20 56 14 62 10 C76 0 96 8 96 28 C96 50 78 70 50 88Z'/></svg>");
+              mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'><path d='M50 88 C20 70 0 48 4 26 C8 6 30 0 42 12 C46 16 48 20 50 24 C52 20 56 14 62 10 C76 0 96 8 96 28 C96 50 78 70 50 88Z'/></svg>");
+    }
+    .sekil-yaprak {
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120'><path d='M30 2 C56 30 58 82 30 118 C2 82 4 30 30 2Z'/></svg>");
+              mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120'><path d='M30 2 C56 30 58 82 30 118 C2 82 4 30 30 2Z'/></svg>");
+    }
+    /* Kırmızı gül yaprağı kendi şeklini kullanır (PNG zaten şeffaf kenarlı) */
+    .sekil-kendi::after { display: none; }
+
+    /* Yaprak dokuları — yalnızca sıcak, romantik tonlar (mavi/gri yok)
+       Fotoğraf dokuları filtreyle tona çekilir; ince damar çizgileri gerçekçilik katar. */
+    .tur-gulkurusu  { background-image: url("img/yaprak-kirmizi.png"); background-size: 100% 100%; filter: saturate(.55) brightness(1.25) hue-rotate(-8deg); }
+    .tur-kirmizi    { background-image: url("img/yaprak-kirmizi.png"); background-size: 100% 100%; filter: saturate(1.05) brightness(.95); }
+    .tur-tozpembe   { background-image: url("img/yaprak-kirmizi.png"); background-size: 100% 100%; filter: saturate(.4) brightness(1.55) hue-rotate(-14deg); }
+    .tur-krem       { background-image: url("img/yaprak-frangipani.png"); background-position: center 85%; filter: sepia(.25) saturate(.8) brightness(1.05); }
+    .tur-seftali    { background-image: url("img/yaprak-turuncu.png"); filter: hue-rotate(-14deg) saturate(.7) brightness(1.15); }
+    .tur-mercan {
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100' preserveAspectRatio='none'><path d='M40 96 C38 70 36 40 40 6 M40 80 C30 62 22 44 18 22 M40 80 C50 62 58 44 62 22' stroke='%23FFFFFF' stroke-width='.8' fill='none' opacity='.35'/></svg>"),
+        radial-gradient(ellipse at 50% 90%, #E9806F 0%, #F2A08C 45%, #F9C9B8 100%);
+      background-size: 100% 100%;
+    }
+    .tur-adacayi {
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120' preserveAspectRatio='none'><path d='M30 8 C31 40 31 80 30 114' stroke='%23F1F4EA' stroke-width='1.4' fill='none' opacity='.75'/><path d='M30 38 Q40 32 47 26 M30 56 Q42 50 50 42 M30 74 Q41 69 48 62 M30 92 Q38 88 43 83 M30 38 Q20 32 13 26 M30 56 Q18 50 10 42 M30 74 Q19 69 12 62 M30 92 Q22 88 17 83' stroke='%23F1F4EA' stroke-width='.9' fill='none' opacity='.55'/></svg>"),
+        linear-gradient(125deg, #C3CFB2 0%, #A4B590 45%, #84987A 100%);
+      background-size: 100% 100%;
+    }
+
+    /* ================= Vitrin: Beyaz Lilyum (kaydırmayla oynayan tek sahne) ================= */
+    .vitrin {
+      position: relative;
+      z-index: 10;
+      height: 1700vh;                   /* kaydırma mesafesi: iki slayt bitmeden sonraki bölüme geçilmez */
+    }
+    /* Her slayt tam ekran; içerik (metin + buket) birlikte kayar */
+    .slayt { position: absolute; inset: 0; z-index: 3; will-change: transform, opacity; }
+    .slayt-2, .slayt-3, .slayt-4, .slayt-5 { opacity: 0; visibility: hidden; }
+    .vk-2, .vk-3, .vk-4, .vk-5 { opacity: 0; }
+    /* Ortanca: çerçeve yok; fotoğraf altın gün batımı ışığının içinde eriyerek ortamın parçası olur */
+    .s-ortanca .vitrin-baslik, .s-ortanca .vitrin-aciklama, .s-ortanca .kesfet, .s-ortanca .notlar dd { color: #3F2410; }
+    .s-ortanca .vitrin-baslik em, .s-ortanca .notlar dt { color: #6E3F14; }
+    .s-ortanca .notlar { text-shadow: 0 0 14px rgba(255, 225, 160, .6); }
+    .s-ortanca .kesfet { border-color: rgba(63, 36, 16, .4); }
+    .kare.ortam::before { display: none; }
+    .kare.ortam img {
+      border-radius: 0;
+      box-shadow: none;
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, rgba(0, 0, 0, .6) 72%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, rgba(0, 0, 0, .6) 72%, transparent 100%);
+    }
+    .slayt .film { height: min(90vh, 820px, 50vw); }
+    /* Pencereden düşen çapraz güneş huzmeleri ve sıcak ışık halesi */
+    .isik-huzme {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 45% 55% at 50% 50%, rgba(255, 214, 140, .55), transparent 70%),
+        linear-gradient(118deg, transparent 18%, rgba(255, 228, 160, .28) 26%, transparent 34%,
+          transparent 52%, rgba(255, 222, 150, .22) 58%, transparent 66%,
+          transparent 76%, rgba(255, 230, 170, .18) 81%, transparent 87%);
+    }
+    .v-ortanca-p, .v-ortanca-m, .v-ortanca-k { border-radius: 60% 40% 55% 45% / 55% 45% 55% 45%; }
+    .v-ortanca-p { background: radial-gradient(circle at 40% 35%, #F8D3D6 0%, #E9A7B0 60%, #D78C97 100%); }
+    .v-ortanca-m { background: radial-gradient(circle at 40% 35%, #DCE0F5 0%, #A9B2DE 60%, #8C95C8 100%); }
+    .v-ortanca-k { background: radial-gradient(circle at 40% 35%, #FFF8E6 0%, #F3E5C2 60%, #E2CF9E 100%); }
+    /* Gala slaydı koyu bordo zeminde: yazılar açık renk */
+    /* Her slaydın zemini kendi fotoğrafının ortam renginde; yazılar zemine göre */
+    .s-lale .vitrin-baslik, .s-lale .vitrin-aciklama, .s-lale .kesfet, .s-lale .notlar dd { color: #F6EBD3; }
+    .s-lale .vitrin-baslik em, .s-lale .notlar dt { color: #F2D27A; }
+    .s-lale .notlar { text-shadow: none; }
+    .s-lale .kesfet { border-color: rgba(246, 235, 211, .5); }
+    .s-gala .vitrin-baslik, .s-gala .vitrin-aciklama, .s-gala .kesfet, .s-gala .notlar dd { color: #FBEFF2; }
+    .s-gala .vitrin-baslik em, .s-gala .notlar dt { color: #F4C9D4; }
+    .s-gala .notlar { text-shadow: none; }
+    .s-gala .kesfet { border-color: rgba(251, 239, 242, .5); }
+    .sahne.koyu .ilerleme { background: rgba(251, 239, 242, .25); }
+    .sahne.koyu .ilerleme span { background: #FBEFF2; }
+    .ilerleme span { transition: background .6s ease; }
+    .v-gala {
+      border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+      background: radial-gradient(ellipse at 40% 80%, #3E0A18 0%, #6B1A2E 50%, #8E3448 100%);
+    }
+    .v-lale {
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: radial-gradient(ellipse at 50% 85%, #E9B320 0%, #F6D04A 45%, #FBE58E 100%);
+    }
+    .sahne::after {                    /* köşelerde sıcak şeftali ve yaprak yeşili dokunuşu */
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 50% at 8% 12%, rgba(255, 220, 200, .45), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 92% 92%, rgba(190, 90, 125, .22), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 96% 8%, rgba(170, 195, 160, .25), transparent 70%);
+    }
+    /* Zemin şeffaf: girişin pembe-şeftali gradyanı kesintisiz devam eder, arada çizgi oluşmaz */
+    .sahne {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      color: #7a2e46;
+    }
+    .sahne::before {                   /* buketin arkasındaki yumuşak ışık */
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 50%;
+      width: min(95vh, 860px);
+      height: min(95vh, 860px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 251, 247, .9) 0%, rgba(255, 242, 245, .5) 38%, transparent 68%);
+      opacity: 0;                      /* sis/hale kaldırıldı */
+    }
+
+    /* --- Film: tüm kareler aynı yerde üst üste, kaydırdıkça birbirine akar --- */
+    .film {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 50%;
+      height: min(78vh, 720px, 44vw);
+      aspect-ratio: 600 / 800;
+      transform: translate(-50%, -50%);
+    }
+    .kare {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .kare img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* keskin kenar yok: fotoğraf kenarları zemine yumuşakça karışır */
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 48%, rgba(0, 0, 0, .55) 74%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 48%, rgba(0, 0, 0, .55) 74%, transparent 100%);
+    }
+    .kare::before {                    /* buketin altındaki yumuşak derinlik gölgesi */
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: -4%;
+      height: 22%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(122, 46, 70, .28) 0%, rgba(122, 46, 70, .1) 45%, transparent 70%);
+    }
+    .kare.son img {
+      position: relative;
+      -webkit-mask-image: none;
+              mask-image: none;
+      border-radius: 999px 999px 6px 6px;   /* temiz, keskin kenarlı kemer çerçeve */
+      box-shadow: 0 30px 60px -20px rgba(110, 35, 60, .45), 0 0 0 1px rgba(255, 255, 255, .35);
+      animation: kenBurns 14s ease-in-out infinite alternate;
+    }
+    /* Ken Burns: slayt açıkken merkezden dışa çok yavaş büyüme */
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+    /* Lilyum: arka planı temizlenmiş görsel, çerçevesiz ve keskin kenarlı */
+    .kare.dekupe img {
+      border-radius: 0;
+      box-shadow: none;
+      object-fit: contain;
+      filter: drop-shadow(0 26px 30px rgba(70, 80, 60, .22));
+      /* fotoğrafın düz kesik kenarları (sol/sağ/alt/üst) zemine doğru yumuşakça erir */
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 10%, #000 86%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image:
+        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 10%, #000 86%, transparent 100%);
+              mask-composite: intersect;
+    }
+    .kare.dekupe::before { background: radial-gradient(ellipse at center, rgba(70, 80, 60, .22) 0%, rgba(70, 80, 60, .08) 45%, transparent 70%); }
+
+    /* --- Sol metin --- */
+    .vitrin-metin {
+      position: absolute;
+      z-index: 8;
+      left: 7vw;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(25vw, 25rem);
+    }
+    .vitrin-metin > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1);
+    }
+    .sahne.acik .vitrin-metin > * { opacity: 1; transform: none; }
+    .sahne.acik .vitrin-metin > :nth-child(2) { transition-delay: .15s; }
+    .sahne.acik .vitrin-metin > :nth-child(3) { transition-delay: .3s; }
+
+    .vitrin-baslik {
+      margin: 0 0 1.4rem;
+      font-family: "Cinzel", serif;
+      font-weight: 500;
+      font-size: clamp(1.8rem, 2.6vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: .05em;
+      color: #7a2e46;
+    }
+    .vitrin-baslik em {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0;
+      font-size: 1.25em;
+      color: #9e4762;
+    }
+    .vitrin-aciklama {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+      line-height: 1.55;
+      color: #7a2e46;
+    }
+    .kesfet {
+      display: inline-flex;
+      align-items: center;
+      gap: .9rem;
+      margin-top: 2rem;
+      font-family: "Cinzel", serif;
+      font-size: .78rem;
+      letter-spacing: .24em;
+      color: #7a2e46;
+      text-decoration: none;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid rgba(122, 46, 70, .4);
+      transition: gap .3s ease, border-color .3s ease;
+    }
+    .kesfet:hover { gap: 1.4rem; border-color: #7a2e46; }
+
+    /* --- Sağ notlar --- */
+    .notlar {
+      position: absolute;
+      z-index: 8;
+      right: 6vw;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(17vw, 15rem);
+      text-align: right;
+      font-family: "Cormorant Garamond", serif;
+      opacity: 0;
+      transition: opacity 1.2s ease .4s;
+    }
+    .sahne.acik .notlar { opacity: 1; }
+    .notlar dt {
+      font-family: "Cinzel", serif;
+      font-size: .66rem;
+      letter-spacing: .26em;
+      color: #9e4762;
+      margin-top: 1.8rem;
+    }
+    .notlar dt:first-child { margin-top: 0; }
+    .notlar dd { font-size: 1.1rem; font-style: italic; margin-top: .35rem; line-height: 1.4; color: #7a2e46; }
+
+    /* --- Alt ilerleme çizgisi --- */
+    .ilerleme {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      bottom: 5vh;
+      width: min(30vw, 12rem);
+      height: 2px;
+      transform: translateX(-50%);
+      background: rgba(158, 71, 98, .2);
+    }
+    .ilerleme span {
+      display: block;
+      height: 100%;
+      background: #9e4762;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    .v-sakayik {
+      border-radius: 55% 45% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(ellipse at 50% 85%, #C9587E 0%, #E38AA6 45%, #F6C3D3 100%);
+    }
+    .v-sakayik2 {
+      border-radius: 45% 55% 50% 50% / 55% 65% 35% 45%;
+      background: radial-gradient(ellipse at 45% 90%, #E79BB3 0%, #F4BFCF 50%, #FCE3EA 100%);
+    }
+
+    /* --- Bukete ait uçuşan yapraklar --- */
+    .vkatman { position: absolute; inset: 0; pointer-events: none; overflow: hidden; perspective: 900px; }
+    .vkatman.arka { z-index: 2; }
+    .vkatman.on   { z-index: 5; }
+    .vy {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+      opacity: 0;
+      filter: var(--bulanik, none);
+      animation: vSuruklen var(--sure) linear var(--gecikme) infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes vSuruklen {                 /* rüzgar sağdan sola, hafif dalgalı */
+      0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+      8%   { opacity: var(--opak); }
+      33%  { transform: translate3d(calc(var(--yol) * -.33), calc(var(--dus) * .33 - var(--dalga)), 0); }
+      66%  { transform: translate3d(calc(var(--yol) * -.66), calc(var(--dus) * .66 + var(--dalga)), 0); }
+      90%  { opacity: var(--opak); }
+      100% { transform: translate3d(calc(var(--yol) * -1), var(--dus), 0); opacity: 0; }
+    }
+    .vy-s { width: 100%; height: 100%; animation: vSallan var(--sallanma) ease-in-out infinite alternate; }
+    @keyframes vSallan { from { transform: rotate(-25deg); } to { transform: rotate(35deg); } }
+    .vy-d {
+      width: 100%;
+      height: 100%;
+      animation: kivril var(--donus) ease-in-out infinite;
+      -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    }
+    .v-lilyum {
+      background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100' preserveAspectRatio='none'><path d='M20 96 C20 70 20 40 20 6 M20 70 C15 55 13 40 12 24 M20 70 C25 55 27 40 28 24' stroke='%23d9e2c0' stroke-width='.7' fill='none' opacity='.8'/></svg>"),
+        linear-gradient(180deg, #ffffff 0%, #fdf8ee 45%, #eef0d8 85%, #d8e2b8 100%);
+      background-size: 100% 100%;
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100'><path d='M20 0 C32 18 40 46 34 72 C30 88 24 98 20 100 C16 98 10 88 6 72 C0 46 8 18 20 0Z'/></svg>");
+              mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100'><path d='M20 0 C32 18 40 46 34 72 C30 88 24 98 20 100 C16 98 10 88 6 72 C0 46 8 18 20 0Z'/></svg>");
+    }
+    .v-yesil {
+      background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100' preserveAspectRatio='none'><path d='M20 4 C21 40 21 70 20 96' stroke='%23c8dcc0' stroke-width='1' fill='none' opacity='.6'/></svg>"),
+        linear-gradient(125deg, #8DB08A 0%, #5E8A62 50%, #3F6B4A 100%);
+      background-size: 100% 100%;
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100'><path d='M20 2 C38 30 38 72 20 98 C2 72 2 30 20 2Z'/></svg>");
+              mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100'><path d='M20 2 C38 30 38 72 20 98 C2 72 2 30 20 2Z'/></svg>");
+    }
+    .v-okaliptus {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #B4D4A2 0%, #84B077 50%, #5E8F5C 100%);
+    }
+    .sahne:not(.oynat) .vy,
+    .sahne:not(.oynat) .vy * { animation-play-state: paused; }
+
+    /* --- Tablet ve mobil: yazı üstte, sahne altta --- */
+    @media (max-width: 900px) {
+      .vitrin-metin { left: 8vw; right: 8vw; width: auto; top: 6vh; transform: none; text-align: center; }
+      .vitrin-baslik { font-size: clamp(1.8rem, 7vw, 2.6rem); margin-bottom: .7rem; }
+      .vitrin-baslik br { display: none; }
+      .vitrin-aciklama { max-width: 30rem; margin: 0 auto; font-size: 1rem; }
+      .kesfet { margin-top: 1rem; }
+      .film { top: auto; bottom: 8vh; transform: translateX(-50%); height: min(46vh, 118vw); }
+      .sahne::before { top: 62%; }
+      .notlar { display: none; }
+      .slayt .film { height: min(52vh, 120vw); }
+      .ilerleme { bottom: 3vh; }
+    }
+
+    /* ================= Koleksiyon ================= */
+    .koleksiyon {
+      position: relative;
+      z-index: 10;
+      padding: clamp(5rem, 14vh, 9rem) clamp(1.2rem, 5vw, 4.5rem) 6rem;
+      color: #2C221E;
+      /* yumuşak pembe zemin; üstte bir önceki sahneden yumuşak geçiş */
+      background:
+        radial-gradient(circle at 0% 30%, rgba(92, 30, 44, 0.24) 0%, rgba(122, 48, 64, 0.08) 38%, transparent 65%),
+        radial-gradient(circle at 100% 100%, rgba(92, 30, 44, 0.24) 0%, rgba(122, 48, 64, 0.08) 38%, transparent 65%),
+        linear-gradient(180deg, rgb(70, 64, 58) 0, #CDBFB2 26vh, #F3EDE6 52vh, #FAF6F1 100%);
+    }
+    .kol-baslik { text-align: center; padding-top: 4vh; }
+    .kol-etiket { font-family: "Cinzel", serif; font-size: .72rem; letter-spacing: .4em; color: #5C2A35; }
+    .kol-baslik h2 {
+      margin-top: 1rem;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+      line-height: 1.1;
+      color: #2C221E;
+    }
+    .kol-baslik h2 em { display: block; font-family: "Great Vibes", cursive; font-style: normal; font-size: 1.2em; color: #5C2A35; }
+
+    /* --- Kategori kartları: her biri farklı, yumuşak bir çerçeve şeklinde --- */
+    .kartlar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(1rem, 2.2vw, 2.2rem);
+      align-items: start;
+      margin-top: clamp(3rem, 8vh, 5rem);
+    }
+    .kat-kart { display: block; color: inherit; text-decoration: none; }
+    .kat-kart:nth-child(2n) { margin-top: 3.5rem; }          /* dalgalı, editoryal dizilim */
+    .kat-gorsel { position: relative; overflow: hidden; aspect-ratio: 3 / 4; background: #EFE8DF; }
+    .kat-gorsel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+    .kat-kart:hover .kat-gorsel img { transform: scale(1.06); }
+    .incele {
+      position: absolute; right: .8rem; bottom: .8rem;
+      font-family: "Cormorant Garamond", serif; font-style: italic; font-size: .95rem;
+      color: #fff; padding: .25rem .8rem; border-radius: 999px;
+      background: rgba(92, 34, 54, .35); backdrop-filter: blur(4px);
+      transition: background .3s ease;
+    }
+    .kat-kart:hover .incele { background: rgba(92, 42, 53, .85); }
+
+    .sekil-kemer .kat-gorsel   { border-radius: 999px 999px 14px 14px; }
+    .sekil-damla .kat-gorsel   { border-radius: 48% 52% 44% 56% / 38% 42% 58% 62%; aspect-ratio: 4 / 5; }
+    .sekil-yumusak .kat-gorsel { border-radius: 14px; }
+    .kat-gorsel.yatay { aspect-ratio: 475 / 386; }          /* yatay fotoğraf: kırpılmadan tamamı görünür */
+    .sekil-cerceve {
+      background: transparent;
+      border: 1px solid #E5DDD3;
+      border-radius: 16px;
+      padding: .7rem .7rem 1.1rem;
+      box-shadow: none;
+    }
+    .sekil-cerceve .kat-gorsel { border-radius: 10px; }
+
+    .kat-kart h3 {
+      margin-top: 1.1rem;
+      font-family: "Cinzel", serif;
+      font-weight: 500;
+      font-size: clamp(.95rem, 1.25vw, 1.15rem);
+      letter-spacing: .08em;
+      color: #2C221E;
+    }
+    .kat-kart p {
+      margin-top: .4rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(.98rem, 1.1vw, 1.08rem);
+      line-height: 1.4;
+      color: #6E6259;
+    }
+    .kat-kart p b { font-weight: 600; color: #5C2A35; }
+
+    /* Tablet: yatay kaydırmalı kart şeridi */
+    @media (max-width: 900px) {
+      .kartlar {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        margin-inline: calc(clamp(1.2rem, 5vw, 4.5rem) * -1);
+        padding-inline: clamp(1.2rem, 5vw, 4.5rem);
+        scrollbar-width: none;
+      }
+      .kat-kart { flex: 0 0 min(62vw, 260px); scroll-snap-align: start; }
+      .kat-kart:nth-child(2n) { margin-top: 2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vkatman { display: none; }
+      .kare.son img { animation: none; }
+      .slayt { transition: none; }
+      .marka span span { animation: none; opacity: 1; filter: none; transform: none; }
+      .marka::before { animation: none; opacity: 1; }
+      .ust, .sus, .slogan, .teslimat, .ay, .kaydir, .cerceve, .sus-dal, .gok { animation: none; opacity: 1; transform: none; }
+      .bulut, .bocek, .alev { animation: none; }
+      .katman { display: none; }
+    }
+    /* ATÖLYE & HİKÂYEMİZ */
+    .atolye { background: #F8EFD6; padding: 96px 24px; position: relative; z-index: 2; color: #2C221E; }
+    .atolye-ic { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; }
+    .atolye-gorsel { position: relative; padding: 0 20px 20px 0; }
+    .atolye-ana { aspect-ratio: 4/5; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #EFE3D6, #D9C3B0); }
+    .atolye-detay { position: absolute; right: 0; bottom: 0; width: 160px; aspect-ratio: 1/1; border-radius: 14px; overflow: hidden; border: 4px solid #F8EFD6; box-shadow: 0 10px 28px rgba(44,34,30,.16); background: linear-gradient(160deg, #F3EADF, #E2CFC0); }
+    .atolye-ana img, .atolye-detay img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .atolye-ust { font-family: "Cormorant Garamond", serif; font-size: 13px; letter-spacing: .28em; color: #6E6259; }
+    .atolye h2 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.18; color: #2C221E; margin: 14px 0 22px; }
+    .atolye p { font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.65; color: #6E6259; margin: 0 0 16px; }
+    .atolye hr { border: 0; border-top: 1px solid #E5DDD3; margin: 26px 0 18px; }
+    .atolye-ozellik { font-family: "Cormorant Garamond", serif; font-size: 17px; color: #2C221E; }
+    .atolye-ozellik i { font-style: normal; margin: 0 10px; color: #6E6259; }
+    .atolye-link { display: inline-block; margin-top: 20px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 17px; color: #5C2A35; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    @media (max-width: 820px) { .atolye-ic { grid-template-columns: 1fr; gap: 44px; } .atolye-gorsel { max-width: 440px; margin: 0 auto; width: 100%; } }
+    .atolye-link:hover { opacity: .75; }
+
+    /* Alt bilgi & gece teslimatı */
+    .gece-alt { background: #241C19; color: #FAF6F1; position: relative; z-index: 60; font-family: "Cormorant Garamond", Georgia, serif; }
+    .gece-alt-ic { max-width: 1040px; margin: 0 auto; padding: 4rem 1.5rem 0; border-top: 1px solid rgba(250, 246, 241, 0.1); display: grid; grid-template-columns: 1.3fr 1fr 1.1fr; gap: 3rem; }
+    .gece-alt h4 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 1.9rem; margin: 0 0 .7rem; color: #FAF6F1; }
+    .gece-alt .slog { font-style: italic; font-size: 1.12rem; line-height: 1.55; color: #B8AFA6; max-width: 20rem; }
+    .gece-alt .etk { display: block; font-family: "Cinzel", serif; font-size: .66rem; letter-spacing: .28em; color: #B8AFA6; margin-bottom: 1.1rem; }
+    .gece-alt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+    .gece-alt a { color: #FAF6F1; text-decoration: none; font-size: 1.08rem; transition: color .3s ease; }
+    .gece-alt a:hover { color: #D9B8BF; }
+    .gece-alt .not { margin-top: 1rem; font-size: .98rem; line-height: 1.5; color: #B8AFA6; }
+    .gece-alt-son { max-width: 1040px; margin: 3.5rem auto 0; padding: 1.4rem 1.5rem 2rem; border-top: 1px solid rgba(250, 246, 241, 0.08); font-size: .92rem; color: #B8AFA6; }
+    @media (max-width: 760px) { .gece-alt-ic { grid-template-columns: 1fr; gap: 2.2rem; } }
+  </style>
+</head>
+<body>
+  <!-- Arka plandan öne: ışık huzmeleri → bokeh → arka yapraklar → yazı → ön yapraklar -->
+  <div class="katman isik"  id="katman-isik"  aria-hidden="true"></div>
+  <div class="katman bokeh" id="katman-bokeh" aria-hidden="true"></div>
+  <div class="katman arka"  id="katman-arka"  aria-hidden="true"></div>
+
+  <section class="giris">
+    <!-- Alacakaranlık gökyüzü ve süzülen bulutlar -->
+    <div class="gok" id="gok" aria-hidden="true"></div>
+    <div class="ay" aria-hidden="true"></div>
+
+    <!-- Kenarlarda çiçek çerçeveleri (fener ve mum ışıkları titrer) -->
+    <div class="cerceve sol" aria-hidden="true">
+      <span class="alev buyuk" style="left: calc(74vh * .397); top: 27%; --t: 2.4s"></span>
+    </div>
+    <div class="cerceve sag" aria-hidden="true">
+      <span class="alev buyuk" style="right: calc(74vh * .325 - 15vh); top: 27%; --t: 2.8s"></span>
+    </div>
+    <div class="atesbocekleri" id="atesbocekleri" aria-hidden="true"></div>
+
+    <!-- Üst menü -->
+    <header class="ust">
+      <a class="ust-logo" href="#">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <path d="M20 6c4 5 4 10 0 14-4-4-4-9 0-14zM34 20c-5 4-10 4-14 0 4-4 9-4 14 0zM20 34c-4-5-4-10 0-14 4 4 4 9 0 14zM6 20c5-4 10-4 14 0-4 4-9 4-14 0z"/>
+          <path d="M10 10c5 1 8 4 10 10-6-2-9-5-10-10zM30 10c-1 5-4 8-10 10 2-6 5-9 10-10zM30 30c-5-1-8-4-10-10 6 2 9 5 10 10zM10 30c1-5 4-8 10-10-2 6-5 9-10 10z" opacity=".6"/>
+          <circle cx="20" cy="20" r="1.6" fill="currentColor"/>
+        </svg>
+        GECE ÇİÇEKÇİSİ
+      </a>
+      <nav class="ust-orta" aria-label="Ana menü">
+        <a href="#koleksiyon">KOLEKSİYON</a>
+        <a href="#">ATÖLYE</a>
+        <a href="gelin-toren.html">GELİN &amp; TÖREN</a>
+        <a href="https://wa.me/905521810051" target="_blank" rel="noopener">İLETİŞİM</a>
+      </nav>
+      <div class="ust-sag">
+        <a class="ust-siparis" href="https://wa.me/905521810051" target="_blank" rel="noopener">SİPARİŞ VER</a>
+        <a href="#">SEPET (0)</a>
+      </div>
+    </header>
+
+    <div class="giris-ic">
+      <div class="sus" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+      <h1 class="marka" id="marka" aria-label="Gece Çiçekçisi">
+        <span class="marka-ust" aria-hidden="true">GECE</span>
+        <span class="marka-alt" aria-hidden="true">Çiçekçisi</span>
+        <!-- Başlığın iki yanında ince çiçek çizimleri -->
+        <svg class="sus-dal sol" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <path d="M78 52C60 50 40 40 30 22"/><path d="M30 22c-2-6 0-12 4-14 3 5 1 11-4 14z"/><path d="M30 22c-6-2-10-7-9-12 5 1 9 6 9 12z"/>
+          <path d="M30 22c-6 1-11-1-13-5 5-2 10 0 13 5z"/><path d="M48 40c-6 0-10-4-10-8 5 0 9 3 10 8zM62 47c-5 1-9-2-10-6 5-1 8 2 10 6z"/>
+        </svg>
+        <svg class="sus-dal sag" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <path d="M78 52C60 50 40 40 30 22"/><path d="M30 22c-2-6 0-12 4-14 3 5 1 11-4 14z"/><path d="M30 22c-6-2-10-7-9-12 5 1 9 6 9 12z"/>
+          <path d="M30 22c-6 1-11-1-13-5 5-2 10 0 13 5z"/><path d="M48 40c-6 0-10-4-10-8 5 0 9 3 10 8zM62 47c-5 1-9-2-10-6 5-1 8 2 10 6z"/>
+        </svg>
+      </h1>
+      <p class="slogan">Gecenin sessizliğinde açan duygular
+        <svg viewBox="0 0 46 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 16C14 14 26 10 44 3"/><path d="M14 13c-1-4 1-7 4-8 1 4-1 7-4 8zM24 10c-1-4 1-7 4-8 1 4-1 7-4 8zM20 12c3-2 7-2 9 1-3 2-7 2-9-1zM31 8c3-2 7-2 9 1-3 2-7 2-9-1z"/></svg>
+      </p>
+      <p class="teslimat">Söylenemeyen her şey, bir buket çiçekte saklıdır.</p>
+    </div>
+
+    <a class="kaydir" href="#vitrin" aria-label="Aşağı kaydır"><span>KAYDIR</span><i></i></a>
+  </section>
+
+  <div class="katman on" id="katman-on" aria-hidden="true"></div>
+
+  <!-- ================= Vitrin: kaydırmalı slaytlar (Şakayık → Lilyum) ================= -->
+  <section class="vitrin" id="vitrin">
+    <div class="sahne" id="sahne">
+      <!-- Arka yapraklar: her slaydın kendi yaprakları -->
+      <div class="vkatman arka vk-1" id="vk-arka-1" aria-hidden="true"></div>
+      <div class="vkatman arka vk-2" id="vk-arka-2" aria-hidden="true"></div>
+      <div class="vkatman arka vk-3" id="vk-arka-3" aria-hidden="true"></div>
+      <div class="vkatman arka vk-4" id="vk-arka-4" aria-hidden="true"></div>
+      <div class="vkatman arka vk-5" id="vk-arka-5" aria-hidden="true"></div>
+
+      <!-- ===== Slayt 1: Ortanca (gün batımı ışığında) ===== -->
+      <div class="slayt slayt-1 s-ortanca" id="slayt-1">
+        <div class="isik-huzme" aria-hidden="true"></div>
+        <div class="film">
+          <figure class="kare son ortam" id="buket"><img src="img/ortanca-buketi.jpg" alt="Pembe, mavi ve krem ortanca buketi" /></figure>
+        </div>
+        <div class="vitrin-metin">
+          <h2 class="vitrin-baslik">GÜN BATIMINDA<br /> BİR <em>rüya.</em></h2>
+          <p class="vitrin-aciklama">Pembe, mavi ve krem ortancalar; altın ışıkta parlayan şeffaf sargısıyla hazırlanan romantik bir buket.</p>
+          <a class="kesfet" href="#koleksiyon">KOLEKSİYONU KEŞFET <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="notlar">
+          <dt>Çiçekler</dt>
+          <dd>Pembe, mavi ve krem ortanca</dd>
+          <dt>Duygu</dt>
+          <dd>Romantik, yumuşak, huzurlu</dd>
+          <dt>Hazırlanış</dt>
+          <dd>Özenle seçilmiş taze çiçekler</dd>
+        </dl>
+      </div>
+      <!-- ===== Slayt 2: Bordo gala ===== -->
+      <div class="slayt slayt-2 s-gala" id="slayt-2">
+        <div class="film">
+          <figure class="kare son ortam" id="buket-2" style="opacity:1"><img src="img/bordo-gala-buketi.jpg" alt="Bordo gala buketi" /></figure>
+        </div>
+        <div class="vitrin-metin">
+          <h2 class="vitrin-baslik">GECENİN<br /> EN ZARİF <em>sırrı.</em></h2>
+          <p class="vitrin-aciklama">Koyu bordo galalar ve siyah sargısıyla hazırlanan, gizemli ve asil bir buket.</p>
+          <a class="kesfet" href="#koleksiyon">KOLEKSİYONU KEŞFET <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="notlar">
+          <dt>Çiçekler</dt>
+          <dd>Bordo gala ve yeşil saplar</dd>
+          <dt>Duygu</dt>
+          <dd>Gizemli, asil, tutkulu</dd>
+          <dt>Hazırlanış</dt>
+          <dd>Özenle seçilmiş taze çiçekler</dd>
+        </dl>
+      </div>
+      <!-- ===== Slayt 3: Pembe şakayık ===== -->
+      <div class="slayt slayt-3 s-sakayik" id="slayt-3">
+        <div class="film">
+          <figure class="kare son ortam" id="buket-3" style="opacity:1"><img src="img/vip-sakayik-buketi.png" alt="Pembe şakayık buketi" /></figure>
+        </div>
+        <div class="vitrin-metin">
+          <h2 class="vitrin-baslik">HER<br /> YAPRAĞINDA <em>bahar.</em></h2>
+          <p class="vitrin-aciklama">Kat kat açan pembe şakayıklar ve taze yapraklarla hazırlanan, özel anlara yakışan dolgun bir buket.</p>
+          <a class="kesfet" href="#koleksiyon">KOLEKSİYONU KEŞFET <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="notlar">
+          <dt>Çiçekler</dt>
+          <dd>Pembe şakayık ve yeşil yapraklar</dd>
+          <dt>Duygu</dt>
+          <dd>Sıcak, zarif, göz alıcı</dd>
+          <dt>Hazırlanış</dt>
+          <dd>Özenle seçilmiş taze çiçekler</dd>
+        </dl>
+      </div>
+
+      <!-- ===== Slayt 4: Beyaz lilyum ===== -->
+      <div class="slayt slayt-4 s-lilyum" id="slayt-4">
+        <div class="film">
+          <figure class="kare son dekupe" id="buket-4" style="opacity:1"><img src="img/beyaz-lilyum-buketi.png" alt="Beyaz lilyum ve okaliptüs buketi" /></figure>
+        </div>
+        <div class="vitrin-metin">
+          <h2 class="vitrin-baslik">SAF<br /> ZARAFETİN <em>dokunuşu.</em></h2>
+          <p class="vitrin-aciklama">Bembeyaz lilyumlar ve taze okaliptüs yapraklarıyla hazırlanan, ferah ve asil bir buket.</p>
+          <a class="kesfet" href="#koleksiyon">KOLEKSİYONU KEŞFET <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="notlar">
+          <dt>Çiçekler</dt>
+          <dd>Beyaz lilyum ve okaliptüs</dd>
+          <dt>Duygu</dt>
+          <dd>Ferah, asil, huzurlu</dd>
+          <dt>Hazırlanış</dt>
+          <dd>Özenle seçilmiş taze çiçekler</dd>
+        </dl>
+      </div>
+
+      <!-- ===== Slayt 5: Sarı lale ===== -->
+      <div class="slayt slayt-5 s-lale" id="slayt-5">
+        <div class="film">
+          <figure class="kare son ortam" id="buket-5" style="opacity:1"><img src="img/sari-lale-buketi.jpg" alt="Sarı lale buketi" /></figure>
+        </div>
+        <div class="vitrin-metin">
+          <h2 class="vitrin-baslik">GÜNEŞİN<br /> RENGİNDE <em>mutluluk.</em></h2>
+          <p class="vitrin-aciklama">Sabah ışığı gibi parlak sarı laleler ve krem sargısıyla hazırlanan, içten bir gülümseme taşıyan buket.</p>
+          <a class="kesfet" href="#koleksiyon">KOLEKSİYONU KEŞFET <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="notlar">
+          <dt>Çiçekler</dt>
+          <dd>Sarı lale ve taze yeşil yapraklar</dd>
+          <dt>Duygu</dt>
+          <dd>Neşeli, sıcak, umut dolu</dd>
+          <dt>Hazırlanış</dt>
+          <dd>Özenle seçilmiş taze çiçekler</dd>
+        </dl>
+      </div>
+
+      <!-- Ön yapraklar -->
+      <div class="vkatman on vk-1" id="vk-on-1" aria-hidden="true"></div>
+      <div class="vkatman on vk-2" id="vk-on-2" aria-hidden="true"></div>
+      <div class="vkatman on vk-3" id="vk-on-3" aria-hidden="true"></div>
+      <div class="vkatman on vk-4" id="vk-on-4" aria-hidden="true"></div>
+      <div class="vkatman on vk-5" id="vk-on-5" aria-hidden="true"></div>
+
+      <div class="ilerleme" aria-hidden="true"><span id="ilerleme"></span></div>
+    </div>
+  </section>
+
+  <!-- ================= Koleksiyon: kategori kartları ================= -->
+  <section class="koleksiyon" id="koleksiyon">
+    <header class="kol-baslik">
+      <p class="kol-etiket">— Çiçek Seçkisi —</p>
+      <h2>Kalbinizden geçeni <em>çiçeklerle söyleyin.</em></h2>
+    </header>
+
+    <!-- Kategori kartları: görselleri img/ klasöründeki kendi fotoğraflarınızla değiştirebilirsiniz -->
+    <div class="kartlar">
+      <a class="kat-kart sekil-kemer" href="canli-cicekler.html" data-kategori="canli">
+        <div class="kat-gorsel"><img src="img/kat-canli.jpg" alt="Canlı çiçek buketi" /><span class="incele">+ Keşfet</span></div>
+        <h3>Canlı Çiçekler</h3>
+        <p><b>01</b> / Günlük taze çiçekler, mevsimin en güzel dalları</p>
+      </a>
+      <a class="kat-kart sekil-cerceve" href="yapay-kalici.html" data-kategori="yapay">
+        <div class="kat-gorsel"><img src="img/kat-yapay.jpg" alt="Yapay ve kalıcı çiçekler" /><span class="incele">+ İncele</span></div>
+        <h3>Yapay &amp; Kalıcı</h3>
+        <p><b>02</b> / Solmayan zarafet: gerçek dokulu yapay ve kuru aranjmanlar</p>
+      </a>
+      <a class="kat-kart sekil-damla" href="gelin-toren.html" data-kategori="gelin">
+        <div class="kat-gorsel"><img src="img/kat-gelin.png" alt="Gelin buketi" /><span class="incele">+ İncele</span></div>
+        <h3>Gelin &amp; Tören</h3>
+        <p><b>03</b> / Gelin buketleri, yaka çiçekleri ve tören süslemeleri</p>
+      </a>
+      <a class="kat-kart sekil-yumusak" href="cicek-cesitleri.html" data-kategori="cesit">
+        <div class="kat-gorsel yatay"><img src="img/kat-cesit.png" alt="Tekli çiçekler" /><span class="incele">+ İncele</span></div>
+        <h3>Çiçek Çeşitleri</h3>
+        <p><b>04</b> / Tek dal çiçekler ve mevsimin taze yeşillikleri</p>
+      </a>
+      <a class="kat-kart sekil-cerceve" href="hediyelikler.html" data-kategori="hediye">
+        <div class="kat-gorsel"><img src="img/kat-hediye.png" alt="Kalp balonlar, ayıcık ve çiçek hediye seti" /><span class="incele">+ İncele</span></div>
+        <h3>Hediyelikler</h3>
+        <p><b>05</b> / Mumlar, seramik vazolar ve özenle hazırlanmış hediye setleri</p>
+      </a>
+    </div>
+
+    <!-- Ürünler buraya gelecek (bir sonraki adım) -->
+    <div class="urunler" id="urunler"></div>
+  </section>
+
+  <section class="atolye" id="atolye">
+    <div class="atolye-ic">
+      <div class="atolye-gorsel">
+        <div class="atolye-ana"><img src="img/atolye.jpg" alt="Atölye tezgâhı, taze güller ve okaliptüs" onerror="this.remove()"></div>
+        <div class="atolye-detay"><img src="img/atolye-mektup.jpg" alt="Mühürlü krem zarf ve kuru çiçekler" onerror="this.remove()"></div>
+      </div>
+      <div class="atolye-metin">
+        <span class="atolye-ust">ATÖLYE &amp; HİKÂYEMİZ</span>
+        <h2>Gecenin sessizliğinde, her buketi bir mektup gibi hazırlıyoruz.</h2>
+        <p>Gece Çiçekçisi, standart kalıpların ötesinde, her duygunun kendine has bir dili olduğuna inanarak kurulan küçük bir çiçek atölyesi. Her sabah gün ağarırken taze kesilmiş yerel çiçekleri, dokulu yeşillikleri ve mevsim dallarını tek tek seçiyor; seri üretimden uzak, yalnızca o ana ve o kişiye özel aranjmanlar tasarlıyoruz.</p>
+        <p>Söylenemeyenlerin, gecenin sessizliğinde açan duyguların ifadesi olması için her dalı, her kurdeleyi el işçiliğiyle bağlıyoruz. Buketlerimizi sadece bir çiçek aranjmanı değil, adrese ulaştırılan zarif birer mektup olarak görüyoruz.</p>
+        <hr>
+        <div class="atolye-ozellik">Günlük Taze Seçki <i>·</i> El İşçiliği Tasarım <i>·</i> Özel Gece Teslimatı</div>
+        <a class="atolye-link" href="#">Atölye hikâyemizi okuyun →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gece-alt">
+    <div class="gece-alt-ic">
+      <div>
+        <h4>Gece Çiçekçisi</h4>
+        <p class="slog">Söylenemeyen her şey, bir buket çiçekte saklıdır.</p>
+      </div>
+      <div>
+        <span class="etk">KOLEKSİYON</span>
+        <ul>
+          <li><a href="canli-cicekler.html">Taze Buketler</a></li>
+          <li><a href="cicek-cesitleri.html">Saksı &amp; Vazo Aranjmanları</a></li>
+          <li><a href="yapay-kalici.html">Kalıcı Seçki</a></li>
+          <li><a href="index.html#atolye">Atölye &amp; Hikâyemiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="etk">İLETİŞİM &amp; SİPARİŞ</span>
+        <ul>
+          <li><a href="tel:+905521810051">0552 181 00 51</a></li>
+          <li><a href="https://wa.me/905521810051" target="_blank" rel="noopener">WhatsApp'tan yazın →</a></li>
+          <li><a href="https://instagram.com/zeynepytn" target="_blank" rel="noopener">Instagram · @zeynepytn</a></li>
+        </ul>
+        <p class="not">Özel tasarım ve gece teslimatı için mesaj bırakabilirsiniz.</p>
+      </div>
+    </div>
+    <div class="gece-alt-son">© 2026 Gece Çiçekçisi · Tüm hakları saklıdır.</div>
+  </footer>
+
+  <script>
+    (function () {
+      const r = (a, b) => a + Math.random() * (b - a);
+      const sec = (dizi) => dizi[Math.floor(Math.random() * dizi.length)];
+      const mobil = window.innerWidth < 640;
+
+      /* ---------- Gökyüzünde süzülen bulutlar ---------- */
+      const gok = document.getElementById("gok");
+      [[8, 22, 34, .45, 40], [55, 14, 40, .35, 52], [30, 40, 46, .4, 46], [68, 36, 30, .3, 38], [12, 58, 38, .3, 60]].forEach(([x, y, w, o, s]) => {
+        const b = document.createElement("div");
+        b.className = "bulut";
+        b.style.cssText = `--x:${x}vw;--y:${y}vh;--w:${w}vw;--o:${o};--s:${s}s`;
+        gok.appendChild(b);
+      });
+
+      /* ---------- Ateş böcekleri: çiçek kenarlarında yukarı süzülür ---------- */
+      const bocekler = document.getElementById("atesbocekleri");
+      for (let i = 0; i < (mobil ? 14 : 30); i++) {
+        const b = document.createElement("span");
+        b.className = "bocek";
+        const kenar = Math.random() < 0.5 ? r(2, 30) : r(70, 98);   // çoğunlukla kenarlarda
+        b.style.setProperty("--x", (Math.random() < 0.85 ? kenar : r(30, 70)) + "vw");
+        b.style.setProperty("--y", r(15, 95) + "vh");
+        b.style.setProperty("--b", r(2, 4.5).toFixed(1) + "px");
+        b.style.setProperty("--dx", r(-30, 30) + "px");
+        b.style.setProperty("--dy", r(-140, -60) + "px");
+        b.style.setProperty("--s", r(7, 13).toFixed(1) + "s");
+        b.style.setProperty("--p", r(1.4, 3).toFixed(1) + "s");
+        b.style.setProperty("--g", r(-10, 0).toFixed(1) + "s");
+        bocekler.appendChild(b);
+      }
+
+      /* ---------- Fare ile hafif esinti (yalnızca fareli cihazlarda) ---------- */
+      if (matchMedia("(pointer: fine)").matches) {
+        const kokEl = document.documentElement;
+        let bekle = false;
+        addEventListener("mousemove", (e) => {
+          if (bekle) return;
+          bekle = true;
+          requestAnimationFrame(() => {
+            kokEl.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
+            kokEl.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
+            bekle = false;
+          });
+        }, { passive: true });
+      }
+
+
+      /* ---------- Başlık: harf harf belirme ---------- */
+      let harfSira = 0;
+      document.querySelectorAll("#marka > span").forEach((kelime) => {
+        kelime.innerHTML = [...kelime.textContent]
+          .map((h) => `<span style="animation-delay:${(0.9 + harfSira++ * 0.1).toFixed(2)}s">${h}</span>`)
+          .join("");
+      });
+
+      /* ---------- Işık huzmeleri ---------- */
+      const isik = document.getElementById("katman-isik");
+      for (let i = 0; i < (mobil ? 3 : 5); i++) {
+        const h = document.createElement("div");
+        h.className = "huzme";
+        h.style.setProperty("--x", (i * 22 + r(-4, 8)) + "vw");
+        h.style.setProperty("--w", r(8, 18) + "vw");
+        h.style.setProperty("--aci", r(18, 28) + "deg");
+        h.style.setProperty("--opak", r(0.25, 0.5).toFixed(2));
+        h.style.setProperty("--sure", r(9, 15) + "s");
+        h.style.setProperty("--gecikme", r(-10, 0) + "s");
+        isik.appendChild(h);
+      }
+
+      /* ---------- Bokeh parıltıları (altın / turuncu / pembe) ---------- */
+      const RENKLER = [
+        ["rgba(255, 214, 140, .95)", "rgba(255, 214, 140, .35)"],   // altın
+        ["rgba(255, 176, 120, .9)",  "rgba(255, 176, 120, .3)"],    // sıcak turuncu
+        ["rgba(247, 150, 190, .9)",  "rgba(247, 150, 190, .3)"],    // pembe
+        ["rgba(255, 255, 255, .95)", "rgba(255, 240, 245, .4)"],    // beyaz ışık
+      ];
+      const bokeh = document.getElementById("katman-bokeh");
+      for (let i = 0; i < (mobil ? 22 : 45); i++) {
+        const [c1, c2] = sec(RENKLER);
+        const buyuk = Math.random() < 0.25;
+        const p = document.createElement("div");
+        p.className = "parilti";
+        p.style.setProperty("--x", r(0, 100) + "vw");
+        p.style.setProperty("--y", r(0, 100) + "vh");
+        p.style.setProperty("--boy", (buyuk ? r(40, 110) : r(5, 18)) + "px");
+        p.style.setProperty("--renk", c1);
+        p.style.setProperty("--renk2", c2);
+        p.style.setProperty("--opak", (buyuk ? r(0.25, 0.45) : r(0.6, 1)).toFixed(2));
+        p.style.setProperty("--dx", r(-40, 40) + "px");
+        p.style.setProperty("--dy", r(-50, 30) + "px");
+        p.style.setProperty("--sure", r(6, 12) + "s");
+        p.style.setProperty("--kirp", r(1.5, 4) + "s");
+        p.style.setProperty("--gecikme", r(-8, 0) + "s");
+        bokeh.appendChild(p);
+      }
+
+      /* ---------- Uçuşan yapraklar ----------
+         tur: doku · sekil: maske · oran: yükseklik/genişlik · sik: seçilme ağırlığı */
+      const TURLER = [
+        { tur: "tur-kirmizi",   sekil: "sekil-kendi",  oran: 0.92, sik: 4 },  // koyu kırmızı gül yaprağı
+        { tur: "tur-gulkurusu", sekil: "sekil-kendi",  oran: 0.92, sik: 3 },  // gül kurusu
+        { tur: "tur-tozpembe",  sekil: "sekil-kalp",   oran: 0.9,  sik: 4 },  // toz pembe
+        { tur: "tur-krem",      sekil: "sekil-genis",  oran: 1.25, sik: 3 },  // krem beyazı
+        { tur: "tur-seftali",   sekil: "sekil-uzun",   oran: 1.6,  sik: 2 },  // sıcak şeftali
+        { tur: "tur-mercan",    sekil: "sekil-genis",  oran: 1.2,  sik: 2 },  // mercan
+        { tur: "tur-adacayi",   sekil: "sekil-yaprak", oran: 2,    sik: 1 },  // az miktarda adaçayı yeşili
+      ];
+      const havuz = TURLER.flatMap((t) => Array(t.sik).fill(t));
+
+      const ADET = mobil ? 24 : 46;
+      const arka = document.getElementById("katman-arka");
+      const on = document.getElementById("katman-on");
+
+      for (let i = 0; i < ADET; i++) {
+        const t = sec(havuz);
+        const derinlik = Math.pow(Math.random(), 0.8);   // 0 = uzak, 1 = yakın
+        const genislik = (mobil ? 14 : 19) + derinlik * (mobil ? 32 : 53);   // %20 küçültüldü
+        const sure = 19 - derinlik * 8 + r(-2, 2);         // yakındakiler daha hızlı
+
+        const y = document.createElement("div");
+        y.className = "yaprak";
+        y.style.setProperty("--x", r(-30, 90) + "vw");
+        y.style.setProperty("--w", genislik.toFixed(1) + "px");
+        y.style.setProperty("--h", (genislik * t.oran).toFixed(1) + "px");
+        y.style.setProperty("--ruzgar", r(25, 55) + "vw");     // çapraz: soldan sağa savrulur
+        y.style.setProperty("--dalga", r(4, 12) + "vw");       // dalgalı yörünge genliği
+        y.style.setProperty("--sure", sure.toFixed(2) + "s");
+        // Sahne baştan dolu başlasın: yaprakların yarısı yolun ortasından başlar
+        y.style.setProperty("--gecikme", (i % 2 ? r(-sure, 0) : r(0, 6)).toFixed(2) + "s");
+        y.style.setProperty("--opak", (0.55 + derinlik * 0.45).toFixed(2));
+        y.style.setProperty("--salinim", r(10, 35) + "px");
+        y.style.setProperty("--sallanma", r(2.4, 4.5).toFixed(2) + "s");
+        y.style.setProperty("--donus", r(5, 11).toFixed(2) + "s");
+
+        y.innerHTML = `<div class="sallan"><div class="doku ${t.tur} ${t.sekil}"></div></div>`;
+        // Yazının üstünü kapatmasın: tüm yapraklar yazının arkasından geçer
+        arka.appendChild(y);
+      }
+    })();
+  </script>
+
+  <script>
+    /* ================= Vitrin: kaydırmalı slaytlar (Ortanca → Gala → Şakayık → Lilyum → Lale) ================= */
+    (function () {
+      const r = (a, b) => a + Math.random() * (b - a);
+      const kis = (v) => Math.min(1, Math.max(0, v));
+      const cikis = (t) => 1 - Math.pow(1 - t, 3);                                   // sona doğru yavaşlar
+      const gelGit = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // ease-in-out
+
+      const kok = document.documentElement;
+      const vitrin = document.getElementById("vitrin");
+      const sahne = document.getElementById("sahne");
+      const buket = document.getElementById("buket");
+      const ilerleme = document.getElementById("ilerleme");
+      const SLAYTLAR = [1, 2, 3, 4, 5].map((n) => ({
+        el: document.getElementById("slayt-" + n),
+        buket: document.getElementById("buket-" + n),
+        vk: document.querySelectorAll(".vk-" + n),
+      }));
+
+      // Zemin renkleri: sıcak toz pembe → krem-adaçayı fildişi → yumuşak sarı
+      const RENKLER = [
+        [201, 150, 82],    // ortanca: gün batımı altın ışığı
+        [150, 82, 98],     // gala: yumuşak bordo
+        [184, 150, 146],   // şakayık: sıcak gül-bej mağaza ortamı
+        [220, 221, 225],   // lilyum: fotoğraftaki açık gri
+        [70, 64, 58],      // lale: fotoğraftaki koyu sıcak gri
+      ];
+
+      /* Kaydırma zaman çizelgesi (p: 0 → 1)
+         0.00–0.17  şakayık aşağıdan yükselip büyür, 0.17–0.24 durur
+         0.24–0.49  lilyuma yavaş geçiş, 0.49–0.58 durur
+         0.58–0.83  laleye yavaş geçiş, 0.83–1.00 durur */
+      const GECIS = [[0.14, 0.28], [0.34, 0.48], [0.54, 0.68], [0.74, 0.88]];
+      const ARA = [0.21, 0.41, 0.61, 0.81, 1];   // ilerleme çubuğunun sıfırlandığı noktalar
+
+      let bekliyor = false;
+      function guncelle() {
+        bekliyor = false;
+        const vh = innerHeight;
+        const k = vitrin.getBoundingClientRect();
+        const p = kis(-k.top / (k.height - vh));
+        const giris = kis(1 - k.top / vh);                 // bölüm ekrana girerken 0 → 1
+        const b = cikis(kis(p / 0.1));
+
+        // Şakayık: aşağıdan yukarı, küçükten büyüğe, bulanıktan nete
+        buket.style.transform = `translate3d(0, ${((1 - b) * 55).toFixed(2)}vh, 0) scale(${(0.35 + 0.65 * b).toFixed(3)})`;
+        buket.style.opacity = kis(p / 0.06 + giris * 0.3).toFixed(3);
+        buket.style.filter = b < 1 ? `blur(${(5 * (1 - b)).toFixed(2)}px)` : "none";
+
+        // Geçişler: kaydırmayı birebir takip eden yumuşak ilerleme
+        const g = GECIS.map(([a, z]) => { const h = kis((p - a) / (z - a)); return h * h * (3 - 2 * h); });
+        // Her slaydın görünürlüğü: geliş (sağdan) ve gidiş (sola)
+        SLAYTLAR.forEach((s, i) => {
+          const gel = i === 0 ? 1 : g[i - 1];
+          const git = i < g.length ? g[i] : 0;
+          const op = Math.min(gel, 1 - git);
+          const x = (1 - gel) * 80 - git * 60;
+          s.el.style.transform = `translate3d(${x.toFixed(2)}vw, 0, 0)`;
+          s.el.style.opacity = op.toFixed(3);
+          s.el.style.visibility = op > 0 ? "visible" : "hidden";
+          s.vk.forEach((v) => (v.style.opacity = op.toFixed(3)));
+          if (i > 0) {   // yeni buket küçükten büyüyerek ve netleşerek gelir
+            s.buket.style.transform = `scale(${(0.35 + 0.65 * gel).toFixed(3)})`;
+            s.buket.style.filter = gel < 1 ? `blur(${(5 * (1 - gel)).toFixed(2)}px)` : "none";
+          }
+        });
+
+        // Zemin rengi yumuşakça akar; girişte şeffaf başlar (iki bölüm arasında çizgi olmaz)
+        let gi = g.findIndex((v) => v < 1); if (gi < 0) gi = g.length - 1;
+        const [c0, c1, t] = [RENKLER[gi], RENKLER[gi + 1], g[gi]];
+        const aktif = g.filter((v) => v > 0.5).length;      // ekrandaki slayt (0'dan)
+        sahne.classList.toggle("koyu", aktif === 1 || aktif === 4);   // gala ve lale koyu zeminli
+        const renk = c0.map((c, i) => Math.round(c + (c1[i] - c) * t));
+        sahne.style.backgroundColor = `rgba(${renk.join(",")}, ${giris.toFixed(3)})`;
+
+        // İlerleme çubuğu: her geçişin ortasında sıfırlanır, yeni slaytta yeniden dolar
+        const sira = ARA.findIndex((a) => p <= a);
+        const bas = sira === 0 ? 0 : ARA[sira - 1];
+        ilerleme.style.transform = `scaleX(${kis((p - bas) / (ARA[sira] - bas)).toFixed(3)})`;
+
+        sahne.classList.toggle("acik", k.top < vh * 0.4);
+        kok.style.setProperty("--hs", kis(k.top / vh).toFixed(3));   // girişin yaprakları söner
+      }
+      const iste = () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(guncelle); } };
+      addEventListener("scroll", iste, { passive: true });
+      addEventListener("resize", iste);
+      guncelle();
+
+      // Ekranda değilken yaprak animasyonlarını durdur (performans)
+      new IntersectionObserver(([e]) => sahne.classList.toggle("oynat", e.isIntersecting)).observe(sahne);
+
+      /* ---------- Uçuşan yapraklar (her slayt kendi buketine göre) ---------- */
+      const YAPRAKLAR_1 = [
+        { s: "v-sakayik",   oran: 0.95, min: 20, max: 40, sik: 4 },  // pembe şakayık taç yaprağı
+        { s: "v-sakayik2",  oran: 0.9,  min: 18, max: 34, sik: 3 },  // açık pembe şakayık yaprağı
+        { s: "v-yesil",     oran: 2.6,  min: 14, max: 30, sik: 2 },  // yeşil yaprak
+        { s: "v-okaliptus", oran: 1.1,  min: 10, max: 18, sik: 1 },  // okaliptüs
+      ];
+      const YAPRAKLAR_2 = [
+        { s: "v-lilyum",    oran: 2.3,  min: 22, max: 46, sik: 5 },  // beyaz lilyum taç yaprağı
+        { s: "v-okaliptus", oran: 1.1,  min: 11, max: 20, sik: 4 },  // canlı yeşil okaliptüs
+      ];
+      const YAPRAKLAR_4 = [
+        { s: "v-gala",      oran: 1.25, min: 20, max: 40, sik: 5 },  // bordo gala yaprağı
+        { s: "v-yesil",     oran: 2.6,  min: 14, max: 28, sik: 2 },  // yeşil yaprak
+      ];
+      const YAPRAKLAR_5 = [
+        { s: "v-ortanca-p", oran: 1,    min: 10, max: 20, sik: 3 },  // pembe ortanca taç yaprağı
+        { s: "v-ortanca-m", oran: 1,    min: 10, max: 20, sik: 3 },  // mavi ortanca taç yaprağı
+        { s: "v-ortanca-k", oran: 1,    min: 10, max: 20, sik: 3 },  // krem ortanca taç yaprağı
+      ];
+      const YAPRAKLAR_3 = [
+        { s: "v-lale",      oran: 1.2,  min: 20, max: 38, sik: 5 },  // sarı lale taç yaprağı
+        { s: "v-yesil",     oran: 2.6,  min: 14, max: 30, sik: 3 },  // lale yaprağı
+      ];
+      const mob = innerWidth <= 900;
+
+      function yaprakEkle(hedef, liste, onPlan) {
+        const havuz = liste.flatMap((t) => Array(t.sik).fill(t));
+        const t = havuz[Math.floor(Math.random() * havuz.length)];
+        const boy = r(t.min, t.max) * (onPlan ? r(1.8, 2.4) : r(0.8, 1.1)) * (mob ? 0.75 : 1);
+        const sure = onPlan ? r(10, 14) : r(16, 24);
+        const y = document.createElement("div");
+        y.className = "vy";
+        y.style.setProperty("--x", r(20, 115) + "vw");
+        y.style.setProperty("--y", r(-10, 85) + "vh");
+        y.style.setProperty("--w", boy.toFixed(1) + "px");
+        y.style.setProperty("--h", (boy * t.oran).toFixed(1) + "px");
+        y.style.setProperty("--yol", r(110, 150) + "vw");
+        y.style.setProperty("--dus", r(10, 35) + "vh");
+        y.style.setProperty("--dalga", r(3, 9) + "vh");
+        y.style.setProperty("--sure", sure.toFixed(2) + "s");
+        y.style.setProperty("--gecikme", r(-sure, 0).toFixed(2) + "s");
+        y.style.setProperty("--opak", onPlan ? r(0.6, 0.85).toFixed(2) : r(0.75, 1).toFixed(2));
+        y.style.setProperty("--sallanma", r(2.5, 5).toFixed(2) + "s");
+        y.style.setProperty("--donus", r(6, 12).toFixed(2) + "s");
+        y.innerHTML = `<div class="vy-s"><div class="vy-d ${t.s}"></div></div>`;
+        hedef.appendChild(y);
+      }
+      [[1, YAPRAKLAR_5], [2, YAPRAKLAR_4], [3, YAPRAKLAR_1], [4, YAPRAKLAR_2], [5, YAPRAKLAR_3]].forEach(([n, liste]) => {
+        const arka = document.getElementById("vk-arka-" + n);
+        const on = document.getElementById("vk-on-" + n);
+        for (let i = 0; i < (mob ? 10 : 20); i++) yaprakEkle(arka, liste, false);   // arka: küçük
+        for (let i = 0; i < (mob ? 2 : 4); i++) yaprakEkle(on, liste, true);        // ön: büyük
+      });
+    })();
+  </script>
+  <script src="site-ayar.js"></script>
+</body>
+</html>

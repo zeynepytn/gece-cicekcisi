@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gelin &amp; Tören · Gece Çiçekçisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --zemin: #FAF6F1;         /* sıcak krem kâğıt */
+      --murekkep: #2C221E;      /* koyu espresso mürekkep */
+      --gri: #6E6259;           /* sıcak gri açıklamalar */
+      --gul: #5C2A35;
+      --cizgi: #E5DDD3;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--zemin);
+      background-image: radial-gradient(circle at 0% 0%, rgba(92, 30, 44, 0.24) 0%, rgba(122, 48, 64, 0.08) 38%, transparent 65%), radial-gradient(circle at 100% 100%, rgba(92, 30, 44, 0.24) 0%, rgba(122, 48, 64, 0.08) 38%, transparent 65%);
+      background-attachment: fixed;
+      color: var(--murekkep);
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .kap { width: min(1320px, 100% - clamp(2.4rem, 8vw, 7rem)); margin-inline: auto; }
+
+    /* ================= Üst menü ================= */
+    .menu { border-bottom: 1px solid var(--cizgi); }
+    .menu .kap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 1.6rem; }
+    .logo { font-family: "Cinzel", serif; font-weight: 500; font-size: .95rem; letter-spacing: .34em; }
+    .menu nav { display: flex; gap: clamp(1.2rem, 3vw, 2.8rem); }
+    .menu nav a, .sepet { font-family: "Cinzel", serif; font-size: .72rem; letter-spacing: .24em; position: relative; padding-bottom: .3rem; }
+    .menu nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--gul); transform: scaleX(0); transform-origin: left; transition: transform .4s ease; }
+    .menu nav a:hover::after, .menu nav a.aktif::after { transform: scaleX(1); }
+    .sepet { justify-self: end; }
+
+    /* ================= Sayfa başlığı ================= */
+    .baslik { padding-block: clamp(2.5rem, 7vh, 4.5rem) 2rem; }
+    .yol { font-family: "Cinzel", serif; font-size: .7rem; letter-spacing: .2em; color: var(--gri); }
+    .yol a:hover { color: var(--gul); }
+    .yol span { margin-inline: .6rem; opacity: .6; }
+    .baslik h1 { margin-top: 1.4rem; font-weight: 400; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1; }
+    .baslik p.alt { margin-top: 1rem; font-style: italic; font-size: clamp(1.15rem, 1.7vw, 1.4rem); color: var(--gri); max-width: 40rem; }
+
+    /* ================= Kategori sekmeleri ================= */
+    .sekmeler { border-top: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); }
+    .sekmeler .kap { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.1rem; }
+    .sekme-liste { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 0; }
+    .sekme-liste button {
+      font-family: "Cinzel", serif; font-size: .72rem; letter-spacing: .22em;
+      color: #6E565B; background: none; border: 0; cursor: pointer; padding: .3rem 0; position: relative;
+      transition: color .3s ease;
+    }
+    .sekme-liste button + button::before { content: "·"; margin-inline: clamp(.7rem, 1.6vw, 1.3rem); color: var(--gul); }
+    .sekme-liste button:hover, .sekme-liste button.aktif { color: #3D252A; }
+    .sekme-liste button.aktif span { border-bottom: 1px solid #3D252A; padding-bottom: .2rem; }
+    .sirala { font-family: "Cinzel", serif; font-size: .68rem; letter-spacing: .2em; color: #6E565B; white-space: nowrap; }
+    .sirala select { font: inherit; color: #3D252A; background: none; border: 0; cursor: pointer; margin-left: .4rem; }
+
+    /* ================= Kademeli editoryal ızgara =================
+       4 sütun: dıştakiler üstten başlar, ortadakiler aşağı kaydırılmış (dergi ritmi) */
+    .izgara { display: grid; grid-template-columns: repeat(var(--sutun, 3), 1fr); gap: 64px; align-items: start; padding-block: clamp(3rem, 7vh, 4.5rem) 7rem; width: min(940px, 100% - clamp(2.4rem, 8vw, 7rem)); }
+    .sutun { display: flex; flex-direction: column; gap: 64px; }
+    .sutun.kay-1 { margin-top: 56px; }      /* yalnızca orta sütun hafifçe aşağıda */
+
+    .urun { opacity: 0; transform: translateY(20px); animation: urunGel .9s cubic-bezier(.2, .7, .2, 1) forwards; }
+    @keyframes urunGel { to { opacity: 1; transform: none; } }
+    .urun-foto { border-radius: 16px; aspect-ratio: 10 / 11; overflow: hidden; background: #efe6dd; box-shadow: 0 26px 44px -32px rgba(46, 33, 28, .55); }
+    .urun-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+    .urun:hover .urun-foto img { transform: scale(1.05); }
+    .urun h3 { margin-top: 1.1rem; font-weight: 500; font-size: clamp(1.3rem, 1.6vw, 1.5rem); line-height: 1.2; }
+    .urun p { margin-top: .35rem; font-size: 1.05rem; line-height: 1.45; color: var(--gri); }
+    .urun-alt { margin-top: .6rem; font-size: 1.05rem; }
+    .fiyat { font-weight: 600; color: var(--murekkep); }
+    .ayrac { margin-inline: .55rem; color: var(--gul); }
+    .yaz { font-style: italic; color: var(--murekkep); border-bottom: 1px solid rgba(46, 33, 28, .35); transition: color .3s ease, border-color .3s ease; }
+    .yaz:hover { color: var(--gul); border-color: var(--gul); }
+
+    /* İnce film grenli doku */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .05; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    @media (max-width: 1000px) { .izgara { --sutun: 2; } }
+    @media (max-width: 900px) {
+      .menu .kap { grid-template-columns: 1fr auto; row-gap: 1rem; }
+      .menu nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; overflow-x: auto; }
+      .logo { font-size: .8rem; letter-spacing: .24em; }
+      .sekmeler .kap { flex-direction: column; align-items: flex-start; }
+      .sekme-liste { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: .4rem; }
+      .sekme-liste button { white-space: nowrap; }
+    }
+    @media (max-width: 560px) { .izgara { --sutun: 1; } .sutun.kay-1 { margin-top: 0; } }
+    @media (prefers-reduced-motion: reduce) { .urun { animation: none; opacity: 1; transform: none; } }
+
+    /* Alt bilgi & gece teslimatı */
+    .gece-alt { background: #241C19; color: #FAF6F1; position: relative; z-index: 60; font-family: "Cormorant Garamond", Georgia, serif; }
+    .gece-alt-ic { max-width: 1040px; margin: 0 auto; padding: 4rem 1.5rem 0; border-top: 1px solid rgba(250, 246, 241, 0.1); display: grid; grid-template-columns: 1.3fr 1fr 1.1fr; gap: 3rem; }
+    .gece-alt h4 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 1.9rem; margin: 0 0 .7rem; color: #FAF6F1; }
+    .gece-alt .slog { font-style: italic; font-size: 1.12rem; line-height: 1.55; color: #B8AFA6; max-width: 20rem; }
+    .gece-alt .etk { display: block; font-family: "Cinzel", serif; font-size: .66rem; letter-spacing: .28em; color: #B8AFA6; margin-bottom: 1.1rem; }
+    .gece-alt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+    .gece-alt a { color: #FAF6F1; text-decoration: none; font-size: 1.08rem; transition: color .3s ease; }
+    .gece-alt a:hover { color: #D9B8BF; }
+    .gece-alt .not { margin-top: 1rem; font-size: .98rem; line-height: 1.5; color: #B8AFA6; }
+    .gece-alt-son { max-width: 1040px; margin: 3.5rem auto 0; padding: 1.4rem 1.5rem 2rem; border-top: 1px solid rgba(250, 246, 241, 0.08); font-size: .92rem; color: #B8AFA6; }
+    @media (max-width: 760px) { .gece-alt-ic { grid-template-columns: 1fr; gap: 2.2rem; } }
+    .urun.tukendi .urun-foto img { filter: grayscale(.55); opacity: .72; }
+    .tukendi-yazi { font-style: italic; color: var(--gri); }
+  </style>
+</head>
+<body>
+  <!-- ================= Üst menü ================= -->
+  <header class="menu">
+    <div class="kap">
+      <a class="logo" href="index.html">GECE ÇİÇEKÇİSİ</a>
+      <nav aria-label="Ana menü">
+        <a href="index.html#koleksiyon">KOLEKSİYON</a>
+        <a href="#">ATÖLYE</a>
+        <a class="aktif" href="gelin-toren.html">GELİN &amp; TÖREN</a>
+        <a href="https://wa.me/905521810051" target="_blank" rel="noopener">İLETİŞİM</a>
+      </nav>
+      <a class="sepet" href="#">SEPET (0)</a>
+    </div>
+  </header>
+
+  <!-- ================= Başlık ================= -->
+  <section class="baslik kap">
+    <p class="yol"><a href="index.html#koleksiyon">← Tüm Katalog</a><span>/</span>Gelin &amp; Tören</p>
+    <h1>Gelin &amp; Tören</h1>
+    <p class="alt">Hayatınızın en güzel gününe eşlik eden gelin buketleri, yaka çiçekleri ve nikâh tasarımları.</p>
+  </section>
+
+  <!-- ================= Kategori sekmeleri ================= -->
+  <section class="sekmeler">
+    <div class="kap">
+      <div class="sekme-liste" aria-label="Kategoriler">
+        <button class="aktif" data-kat="tumu"><span>TÜMÜ</span></button>
+        <button data-kat="buket"><span>GELİN BUKETLERİ</span></button>
+        <button data-kat="yaka"><span>YAKA ÇİÇEKLERİ</span></button>
+        <button data-kat="nikah"><span>NİKÂH &amp; NİŞAN</span></button>
+      </div>
+      <label class="sirala">SIRALA:
+        <select id="sirala">
+          <option value="onerilen">Önerilen</option>
+          <option value="artan">Fiyat (artan)</option>
+          <option value="azalan">Fiyat (azalan)</option>
+          <option value="yeni">En yeniler</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- ================= Buketler (aşağıdaki listeden otomatik oluşur) ================= -->
+  <section class="izgara kap" id="izgara"></section>
+
+  <script>
+    /* Ürün listesi: görsel (img/ klasöründen), ad, açıklama, fiyat, kategoriler.
+       Yeni buket eklemek / fiyat değiştirmek için sadece bu listeyi düzenleyin. */
+    let BUKETLER = [
+      ["gelin/g01.jpg", "Beyaz Lilyum Gelin Buketi", "Bembeyaz lilyumlar ve cipso; zamansız bir gelin klasiği.", 3950, ["buket"]],
+      ["gelin/g02.jpg", "Kardelen Esintisi", "Minik beyaz çiçekler ve tül kurdeleyle sade bir buket.", 3450, ["buket"]],
+      ["gelin/g03.jpg", "Beyaz Gala Gelin Buketi", "Uzun saplı beyaz galalar ve dökümlü saten kurdele.", 4250, ["buket","nikah"]],
+      ["gelin/g04.jpg", "İnci Çiçeği Buketi", "İnci gibi minik müge çiçekleri, beyaz saten sapla.", 4950, ["buket"]],
+      ["gelin/g05.jpg", "Cipso Yaka Çiçeği", "Damat ve sağdıçlar için zarif cipso yaka çiçeği.", 450, ["yaka"]],
+      ["gelin/g06.jpg", "Pudra Gül Gelin Buketi", "Pudra güller, karanfiller ve cipsoyla romantik bir buket.", 3750, ["buket"]],
+      ["gelin/g07.jpg", "Nikâh Laleleri", "Beyaz laleler ve kurdele; nikâh masasına yakışan sadelik.", 2650, ["nikah"]],
+    ].map(([g, ad, acik, fiyat, kat], i) => ({ g, ad, acik, fiyat, kat, sira: i }));
+
+    const izgara = document.getElementById("izgara");
+    let kategori = "tumu", siralama = "onerilen";
+    const tl = (n) => n.toLocaleString("tr-TR") + " ₺";
+    const sutunSayisi = () => (innerWidth <= 560 ? 1 : innerWidth <= 1000 ? 2 : 3);
+
+    function ciz() {
+      let liste = BUKETLER.filter((b) => kategori === "tumu" || b.kat.includes(kategori));
+      if (siralama === "artan") liste.sort((a, b) => a.fiyat - b.fiyat);
+      else if (siralama === "azalan") liste.sort((a, b) => b.fiyat - a.fiyat);
+      else if (siralama === "yeni") liste.sort((a, b) => b.sira - a.sira);
+      else liste.sort((a, b) => a.sira - b.sira);
+
+      const n = sutunSayisi();
+      // 3 sütunda yalnızca ortadaki 40px aşağıda; 2 sütunda sağdaki
+      const kayma = n === 3 ? ["", "kay-1", ""] : n === 2 ? ["", "kay-1"] : [""];
+      const sutunlar = kayma.map((k) => { const s = document.createElement("div"); s.className = "sutun " + k; return s; });
+      liste.forEach((b, i) => {
+        const msg = encodeURIComponent(`Merhaba, ${b.ad} hakkında bilgi almak istiyorum.`);
+        const el = document.createElement("article");
+        el.className = "urun" + (b.durum === "tukendi" ? " tukendi" : "");
+        el.style.animationDelay = (i * 0.05).toFixed(2) + "s";
+        el.innerHTML = `
+          <div class="urun-foto"><img src="${b.src || "img/" + b.g}" alt="${b.ad}" loading="lazy" /></div>
+          <h3>${b.ad}</h3>
+          <p>${b.acik}</p>
+          <p class="urun-alt"><span class="fiyat">${tl(b.fiyat)}</span><span class="ayrac">·</span>${durumHtml(b)}</p>`;
+        sutunlar[i % n].appendChild(el);
+      });
+      izgara.replaceChildren(...sutunlar);
+    }
+
+    document.querySelectorAll(".sekme-liste button").forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".sekme-liste button").forEach((d) => d.classList.toggle("aktif", d === b));
+        kategori = b.dataset.kat;
+        ciz();
+      })
+    );
+    document.getElementById("sirala").addEventListener("change", (e) => { siralama = e.target.value; ciz(); });
+    let sonSutun = sutunSayisi();
+    addEventListener("resize", () => { if (sutunSayisi() !== sonSutun) { sonSutun = sutunSayisi(); ciz(); } });
+    ciz();
+
+    /* Ürün durumu: Aktif / Buketi incele / Sipariş üzerine / Tükendi */
+    function durumHtml(b) {
+      const ad = b.adHam || b.ad;
+      const wa = (m) => "https://wa.me/" + (window.GC_WA || "905521810051") + "?text=" + encodeURIComponent(m);
+      const link = (m, yazi) => `<a class="yaz" href="${wa(m)}" target="_blank" rel="noopener">${yazi}</a>`;
+      if (b.durum === "tukendi") return '<span class="tukendi-yazi">Tükendi · Yakında tekrar</span>';
+      if (b.durum === "incele") return link(`Merhaba, ${ad} hakkında daha fazla bilgi almak istiyorum.`, "Buketi incele →");
+      if (b.durum === "siparis") return link(`Merhaba, ${ad} için sipariş vermek istiyorum.`, "Sipariş üzerine hazırlanır →");
+      return link(`Merhaba, ${ad} hakkında bilgi almak istiyorum.`, "Sipariş için yaz →");
+    }
+
+    /* Atölye Paneli'nden güncel ürünleri al (sunucu yoksa yukarıdaki liste kullanılır) */
+    const kacis = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    fetch("/api/urunler?sayfa=gelin")
+      .then((y) => (y.ok ? y.json() : Promise.reject()))
+      .then((l) => {
+        if (!Array.isArray(l)) return;
+        BUKETLER = l.map((u) => ({ src: kacis(u.gorsel), ad: kacis(u.ad), adHam: u.ad, acik: kacis(u.acik), fiyat: u.fiyat, kat: u.etiket || [], sira: u.sira, durum: u.durum }));
+        ciz();
+      })
+      .catch(() => {});
+    addEventListener("gc-ayar", ciz);
+  </script>
+
+  <footer class="gece-alt">
+    <div class="gece-alt-ic">
+      <div>
+        <h4>Gece Çiçekçisi</h4>
+        <p class="slog">Söylenemeyen her şey, bir buket çiçekte saklıdır.</p>
+      </div>
+      <div>
+        <span class="etk">KOLEKSİYON</span>
+        <ul>
+          <li><a href="canli-cicekler.html">Taze Buketler</a></li>
+          <li><a href="cicek-cesitleri.html">Saksı &amp; Vazo Aranjmanları</a></li>
+          <li><a href="yapay-kalici.html">Kalıcı Seçki</a></li>
+          <li><a href="index.html#atolye">Atölye &amp; Hikâyemiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="etk">İLETİŞİM &amp; SİPARİŞ</span>
+        <ul>
+          <li><a href="tel:+905521810051">0552 181 00 51</a></li>
+          <li><a href="https://wa.me/905521810051" target="_blank" rel="noopener">WhatsApp'tan yazın →</a></li>
+          <li><a href="https://instagram.com/zeynepytn" target="_blank" rel="noopener">Instagram · @zeynepytn</a></li>
+        </ul>
+        <p class="not">Özel tasarım ve gece teslimatı için mesaj bırakabilirsiniz.</p>
+      </div>
+    </div>
+    <div class="gece-alt-son">© 2026 Gece Çiçekçisi · Tüm hakları saklıdır.</div>
+  </footer>
+  <script src="site-ayar.js"></script>
+</body>
+</html>

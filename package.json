@@ -1,0 +1,7 @@
+{
+  "name": "gece-cicekcisi",
+  "private": true,
+  "description": "Gece Çiçekçisi sitesi ve gizli Atölye Paneli",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
