@@ -1,0 +1,11 @@
+{
+  "kullanicilar": [
+    {
+      "id": "sahip",
+      "eposta": "zynp.yetisen@gmail.com",
+      "sahip": true,
+      "tuz": "2711568895c1379025145c20e53d707b",
+      "ozet": "6b18835ffdb9c75711d98f119d17b199ba9f39213260b43818dd21c24d82ca9c"
+    }
+  ]
+}

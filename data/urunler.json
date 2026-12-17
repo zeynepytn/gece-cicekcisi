@@ -1,0 +1,783 @@
+[
+  {
+    "id": "b01",
+    "sayfa": "canli",
+    "ad": "Pudra Rüyası",
+    "acik": "Pembe şakayıklar, karanfiller ve sprey güller; pudra sargıda.",
+    "fiyat": 3050,
+    "etiket": [
+      "romantik"
+    ],
+    "gorsel": "img/buket/b01.jpg",
+    "durum": "aktif",
+    "sira": 0
+  },
+  {
+    "id": "b02",
+    "sayfa": "canli",
+    "ad": "Vanilya Gülleri",
+    "acik": "Krem-sarı güller, taze yeşillik ve siyah kurdele.",
+    "fiyat": 1650,
+    "etiket": [
+      "gul",
+      "romantik"
+    ],
+    "gorsel": "img/buket/b02.jpg",
+    "durum": "aktif",
+    "sira": 1
+  },
+  {
+    "id": "b03",
+    "sayfa": "canli",
+    "ad": "Kırmızı Beyaz Laleler",
+    "acik": "Kırmızı ve beyaz laleler, krem sargı ve kırmızı kurdele.",
+    "fiyat": 1850,
+    "etiket": [
+      "lale"
+    ],
+    "gorsel": "img/buket/b03.jpg",
+    "durum": "aktif",
+    "sira": 2
+  },
+  {
+    "id": "b04",
+    "sayfa": "canli",
+    "ad": "Ay Işığı Gülleri",
+    "acik": "Beyaz güller, koyu yeşillik ve siyah sargı.",
+    "fiyat": 2250,
+    "etiket": [
+      "gul",
+      "gece"
+    ],
+    "gorsel": "img/buket/b04.jpg",
+    "durum": "aktif",
+    "sira": 3
+  },
+  {
+    "id": "b05",
+    "sayfa": "canli",
+    "ad": "Güneş Laleleri",
+    "acik": "Parlak sarı laleler, sıcak krem kâğıtta.",
+    "fiyat": 1750,
+    "etiket": [
+      "lale",
+      "neseli"
+    ],
+    "gorsel": "img/buket/b05.jpg",
+    "durum": "aktif",
+    "sira": 4
+  },
+  {
+    "id": "b06",
+    "sayfa": "canli",
+    "ad": "Saf Beyaz Laleler",
+    "acik": "Bembeyaz laleler, beyaz kâğıt ve saten kurdele.",
+    "fiyat": 1750,
+    "etiket": [
+      "lale",
+      "romantik"
+    ],
+    "gorsel": "img/buket/b06.jpg",
+    "durum": "aktif",
+    "sira": 5
+  },
+  {
+    "id": "b07",
+    "sayfa": "canli",
+    "ad": "Gece Galası",
+    "acik": "Bordo galalar, siyah sargı ve kurdele.",
+    "fiyat": 2950,
+    "etiket": [
+      "gece"
+    ],
+    "gorsel": "img/buket/b07.jpg",
+    "durum": "aktif",
+    "sira": 6
+  },
+  {
+    "id": "b08",
+    "sayfa": "canli",
+    "ad": "Kadife Dahlia",
+    "acik": "Koyu kırmızı dahlialar, saten gibi yumuşak katmanlar.",
+    "fiyat": 2650,
+    "etiket": [
+      "gece"
+    ],
+    "gorsel": "img/buket/b08.jpg",
+    "durum": "aktif",
+    "sira": 7
+  },
+  {
+    "id": "b09",
+    "sayfa": "canli",
+    "ad": "Gün Batımı Ortancası",
+    "acik": "Pembe, mavi ve krem ortancalar; şeffaf sargıyla.",
+    "fiyat": 2350,
+    "etiket": [
+      "romantik"
+    ],
+    "gorsel": "img/buket/b09.jpg",
+    "durum": "aktif",
+    "sira": 8
+  },
+  {
+    "id": "b10",
+    "sayfa": "canli",
+    "ad": "Lavanta Rüyası",
+    "acik": "Mor sümbüller ve beyaz laleler, vazosuyla birlikte.",
+    "fiyat": 2450,
+    "etiket": [
+      "romantik"
+    ],
+    "gorsel": "img/buket/b10.jpg",
+    "durum": "aktif",
+    "sira": 9
+  },
+  {
+    "id": "b11",
+    "sayfa": "canli",
+    "ad": "Şeftali Laleler",
+    "acik": "Turuncu laleler, ten rengi sargı ve kahve kurdele.",
+    "fiyat": 1650,
+    "etiket": [
+      "lale",
+      "neseli"
+    ],
+    "gorsel": "img/buket/b11.jpg",
+    "durum": "aktif",
+    "sira": 10
+  },
+  {
+    "id": "b12",
+    "sayfa": "canli",
+    "ad": "Kır Masalı",
+    "acik": "Pembe ve beyaz laleler, cipso ve kraft kâğıt.",
+    "fiyat": 1550,
+    "etiket": [
+      "lale",
+      "romantik"
+    ],
+    "gorsel": "img/buket/b12.jpg",
+    "durum": "aktif",
+    "sira": 11
+  },
+  {
+    "id": "b13",
+    "sayfa": "canli",
+    "ad": "Bahar Esintisi",
+    "acik": "Pudra güller ve mor şebboylar, hafif ve kokulu.",
+    "fiyat": 1950,
+    "etiket": [
+      "gul",
+      "romantik"
+    ],
+    "gorsel": "img/buket/b13.jpg",
+    "durum": "aktif",
+    "sira": 12
+  },
+  {
+    "id": "b14",
+    "sayfa": "canli",
+    "ad": "Şakayık Bahçesi",
+    "acik": "Dolgun pembe şakayıklar ve okaliptüs dalları.",
+    "fiyat": 3950,
+    "etiket": [
+      "romantik"
+    ],
+    "gorsel": "img/buket/b14.jpg",
+    "durum": "aktif",
+    "sira": 13
+  },
+  {
+    "id": "b15",
+    "sayfa": "canli",
+    "ad": "Mavi Masal",
+    "acik": "Mavi ortancalar, beyaz güller ve cipso.",
+    "fiyat": 2450,
+    "etiket": [
+      "romantik"
+    ],
+    "gorsel": "img/buket/b15.jpg",
+    "durum": "aktif",
+    "sira": 14
+  },
+  {
+    "id": "b16",
+    "sayfa": "canli",
+    "ad": "Renk Cümbüşü",
+    "acik": "Gerberalar, güller ve mevsim çiçekleriyle rengârenk.",
+    "fiyat": 1750,
+    "etiket": [
+      "neseli"
+    ],
+    "gorsel": "img/buket/b16.jpg",
+    "durum": "aktif",
+    "sira": 15
+  },
+  {
+    "id": "b17",
+    "sayfa": "canli",
+    "ad": "Beyaz Lilyum Zarafeti",
+    "acik": "Bembeyaz lilyumlar ve cipso, sade ve asil.",
+    "fiyat": 2150,
+    "etiket": [
+      "romantik"
+    ],
+    "gorsel": "img/buket/b17.jpg",
+    "durum": "aktif",
+    "sira": 16
+  },
+  {
+    "id": "b18",
+    "sayfa": "canli",
+    "ad": "Kır Çiçeği Demeti",
+    "acik": "Lilyumlar, güller ve mevsim çiçekleri; kraft sargıda.",
+    "fiyat": 1850,
+    "etiket": [
+      "neseli"
+    ],
+    "gorsel": "img/buket/b18.jpg",
+    "durum": "aktif",
+    "sira": 17
+  },
+  {
+    "id": "b19",
+    "sayfa": "canli",
+    "ad": "Gül Bahçesi",
+    "acik": "Pudra ve gül kurusu güller, şakayık ve yeşillikler.",
+    "fiyat": 2850,
+    "etiket": [
+      "gul",
+      "romantik"
+    ],
+    "gorsel": "img/buket/b19.jpg",
+    "durum": "aktif",
+    "sira": 18
+  },
+  {
+    "id": "b20",
+    "sayfa": "canli",
+    "ad": "Gece Yarısı Kırmızısı",
+    "acik": "Kırmızı güller, cipso çerçeve ve siyah sargı.",
+    "fiyat": 2650,
+    "etiket": [
+      "gul",
+      "gece"
+    ],
+    "gorsel": "img/buket/b20.jpg",
+    "durum": "aktif",
+    "sira": 19
+  },
+  {
+    "id": "b21",
+    "sayfa": "canli",
+    "ad": "Ayçiçeği Neşesi",
+    "acik": "Ayçiçekleri, adaçayı yeşili sargıyla.",
+    "fiyat": 1650,
+    "etiket": [
+      "neseli"
+    ],
+    "gorsel": "img/buket/b21.jpg",
+    "durum": "aktif",
+    "sira": 20
+  },
+  {
+    "id": "g01",
+    "sayfa": "gelin",
+    "ad": "Beyaz Lilyum Gelin Buketi",
+    "acik": "Bembeyaz lilyumlar ve cipso; zamansız bir gelin klasiği.",
+    "fiyat": 3950,
+    "etiket": [
+      "buket"
+    ],
+    "gorsel": "img/gelin/g01.jpg",
+    "durum": "aktif",
+    "sira": 21
+  },
+  {
+    "id": "g02",
+    "sayfa": "gelin",
+    "ad": "Kardelen Esintisi",
+    "acik": "Minik beyaz çiçekler ve tül kurdeleyle sade bir buket.",
+    "fiyat": 3450,
+    "etiket": [
+      "buket"
+    ],
+    "gorsel": "img/gelin/g02.jpg",
+    "durum": "aktif",
+    "sira": 22
+  },
+  {
+    "id": "g03",
+    "sayfa": "gelin",
+    "ad": "Beyaz Gala Gelin Buketi",
+    "acik": "Uzun saplı beyaz galalar ve dökümlü saten kurdele.",
+    "fiyat": 4250,
+    "etiket": [
+      "buket",
+      "nikah"
+    ],
+    "gorsel": "img/gelin/g03.jpg",
+    "durum": "aktif",
+    "sira": 23
+  },
+  {
+    "id": "g04",
+    "sayfa": "gelin",
+    "ad": "İnci Çiçeği Buketi",
+    "acik": "İnci gibi minik müge çiçekleri, beyaz saten sapla.",
+    "fiyat": 4950,
+    "etiket": [
+      "buket"
+    ],
+    "gorsel": "img/gelin/g04.jpg",
+    "durum": "aktif",
+    "sira": 24
+  },
+  {
+    "id": "g05",
+    "sayfa": "gelin",
+    "ad": "Cipso Yaka Çiçeği",
+    "acik": "Damat ve sağdıçlar için zarif cipso yaka çiçeği.",
+    "fiyat": 450,
+    "etiket": [
+      "yaka"
+    ],
+    "gorsel": "img/gelin/g05.jpg",
+    "durum": "aktif",
+    "sira": 25
+  },
+  {
+    "id": "g06",
+    "sayfa": "gelin",
+    "ad": "Pudra Gül Gelin Buketi",
+    "acik": "Pudra güller, karanfiller ve cipsoyla romantik bir buket.",
+    "fiyat": 3750,
+    "etiket": [
+      "buket"
+    ],
+    "gorsel": "img/gelin/g06.jpg",
+    "durum": "aktif",
+    "sira": 26
+  },
+  {
+    "id": "g07",
+    "sayfa": "gelin",
+    "ad": "Nikâh Laleleri",
+    "acik": "Beyaz laleler ve kurdele; nikâh masasına yakışan sadelik.",
+    "fiyat": 2650,
+    "etiket": [
+      "nikah"
+    ],
+    "gorsel": "img/gelin/g07.jpg",
+    "durum": "aktif",
+    "sira": 27
+  },
+  {
+    "id": "h01",
+    "sayfa": "hediye",
+    "ad": "Tavşanlı Bahar Buketi",
+    "acik": "Peluş tavşan ve sarı-beyaz bahar çiçekleri bir arada.",
+    "fiyat": 1850,
+    "etiket": [
+      "pelus"
+    ],
+    "gorsel": "img/hediye/h01.jpg",
+    "durum": "aktif",
+    "sira": 28
+  },
+  {
+    "id": "h02",
+    "sayfa": "hediye",
+    "ad": "Cam Fanusta Altın Gül",
+    "acik": "Işıklı cam fanusta solmayan altın gül.",
+    "fiyat": 1250,
+    "etiket": [
+      "kutu",
+      "jest"
+    ],
+    "gorsel": "img/hediye/h02.jpg",
+    "durum": "aktif",
+    "sira": 29
+  },
+  {
+    "id": "h03",
+    "sayfa": "hediye",
+    "ad": "Ayıcıklı Gül Kutusu",
+    "acik": "Şeffaf kutuda pudra güller ve sevimli bir ayıcık.",
+    "fiyat": 2250,
+    "etiket": [
+      "pelus",
+      "kutu"
+    ],
+    "gorsel": "img/hediye/h03.jpg",
+    "durum": "aktif",
+    "sira": 30
+  },
+  {
+    "id": "h04",
+    "sayfa": "hediye",
+    "ad": "Ayıcık & Çikolatalı Çilek",
+    "acik": "Peluş ayıcık ve çikolata kaplı taze çilekler.",
+    "fiyat": 1950,
+    "etiket": [
+      "pelus",
+      "cikolata"
+    ],
+    "gorsel": "img/hediye/h04.jpg",
+    "durum": "aktif",
+    "sira": 31
+  },
+  {
+    "id": "h05",
+    "sayfa": "hediye",
+    "ad": "Kolyeli Gül Kutusu",
+    "acik": "Kırmızı güllerin ortasında saklı bir kolye kutusu.",
+    "fiyat": 2450,
+    "etiket": [
+      "kutu"
+    ],
+    "gorsel": "img/hediye/h05.jpg",
+    "durum": "aktif",
+    "sira": 32
+  },
+  {
+    "id": "h06",
+    "sayfa": "hediye",
+    "ad": "Kalpte Gül & Çikolata",
+    "acik": "Kalp kutuda kırmızı güller ve pralin çikolatalar.",
+    "fiyat": 2650,
+    "etiket": [
+      "kutu",
+      "cikolata"
+    ],
+    "gorsel": "img/hediye/h06.jpg",
+    "durum": "aktif",
+    "sira": 33
+  },
+  {
+    "id": "h07",
+    "sayfa": "hediye",
+    "ad": "Mini Gül Demetleri",
+    "acik": "Kraft sargıda minik kırmızı gül demetleri.",
+    "fiyat": 650,
+    "etiket": [
+      "jest"
+    ],
+    "gorsel": "img/hediye/h07.jpg",
+    "durum": "aktif",
+    "sira": 34
+  },
+  {
+    "id": "t01",
+    "sayfa": "cesit",
+    "ad": "Mor Fısıltı",
+    "acik": "Üç mor lale, pudra sargı ve mor kurdele.",
+    "fiyat": 550,
+    "etiket": [
+      "tekdal"
+    ],
+    "gorsel": "img/tekli/t01.jpg",
+    "durum": "aktif",
+    "sira": 35
+  },
+  {
+    "id": "t02",
+    "sayfa": "cesit",
+    "ad": "Tek Beyaz Gül",
+    "acik": "Tek bir beyaz gül ve okaliptüs dalları.",
+    "fiyat": 350,
+    "etiket": [
+      "tekdal"
+    ],
+    "gorsel": "img/tekli/t02.jpg",
+    "durum": "aktif",
+    "sira": 36
+  },
+  {
+    "id": "t03",
+    "sayfa": "cesit",
+    "ad": "Beyaz Lale Dalı",
+    "acik": "Tül sargıda tek beyaz lale; sessiz bir jest.",
+    "fiyat": 250,
+    "etiket": [
+      "tekdal"
+    ],
+    "gorsel": "img/tekli/t03.jpg",
+    "durum": "aktif",
+    "sira": 37
+  },
+  {
+    "id": "t04",
+    "sayfa": "cesit",
+    "ad": "Beyaz Lale Üçlüsü",
+    "acik": "Üç beyaz lale, kraft kâğıt sargıda.",
+    "fiyat": 650,
+    "etiket": [
+      "tekdal"
+    ],
+    "gorsel": "img/tekli/t04.jpg",
+    "durum": "aktif",
+    "sira": 38
+  },
+  {
+    "id": "t05",
+    "sayfa": "cesit",
+    "ad": "Beyaz Gül Dalları",
+    "acik": "Saten kâğıda sarılmış tek dal beyaz güller.",
+    "fiyat": 750,
+    "etiket": [
+      "tekdal"
+    ],
+    "gorsel": "img/tekli/t05.jpg",
+    "durum": "aktif",
+    "sira": 39
+  },
+  {
+    "id": "t06",
+    "sayfa": "cesit",
+    "ad": "Pembe Karanfil Dalı",
+    "acik": "Tek pembe karanfil ve küçük bir not kartı.",
+    "fiyat": 200,
+    "etiket": [
+      "tekdal"
+    ],
+    "gorsel": "img/tekli/t06.jpg",
+    "durum": "aktif",
+    "sira": 40
+  },
+  {
+    "id": "t07",
+    "sayfa": "cesit",
+    "ad": "İkiz Beyaz Güller",
+    "acik": "İki tek dal beyaz gül, cipsoyla.",
+    "fiyat": 600,
+    "etiket": [
+      "tekdal"
+    ],
+    "gorsel": "img/tekli/t07.jpg",
+    "durum": "aktif",
+    "sira": 41
+  },
+  {
+    "id": "t08",
+    "sayfa": "cesit",
+    "ad": "Pembe Gerbera Dalları",
+    "acik": "Neşeli pembe gerberalar, kraft sargıda.",
+    "fiyat": 550,
+    "etiket": [
+      "tekdal"
+    ],
+    "gorsel": "img/tekli/t08.jpg",
+    "durum": "aktif",
+    "sira": 42
+  },
+  {
+    "id": "v01",
+    "sayfa": "cesit",
+    "ad": "Mevsim Vazosu",
+    "acik": "Gerberalar, güller ve mevsim çiçekleri vazoda.",
+    "fiyat": 2450,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v01.jpg",
+    "durum": "aktif",
+    "sira": 43
+  },
+  {
+    "id": "v02",
+    "sayfa": "cesit",
+    "ad": "Şakayık Vazosu",
+    "acik": "Pembe şakayıklar, beyaz seramik vazoda.",
+    "fiyat": 3250,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v02.jpg",
+    "durum": "aktif",
+    "sira": 44
+  },
+  {
+    "id": "v03",
+    "sayfa": "cesit",
+    "ad": "Beyaz Orkide",
+    "acik": "Saksıda çift dallı beyaz orkide.",
+    "fiyat": 2450,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v03.jpg",
+    "durum": "aktif",
+    "sira": 45
+  },
+  {
+    "id": "v04",
+    "sayfa": "cesit",
+    "ad": "Beyaz Gül Vazosu",
+    "acik": "Cam vazoda dolgun beyaz güller.",
+    "fiyat": 2650,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v04.jpg",
+    "durum": "aktif",
+    "sira": 46
+  },
+  {
+    "id": "v05",
+    "sayfa": "cesit",
+    "ad": "Pembe Lilyum Vazosu",
+    "acik": "Çizgili seramik vazoda pembe lilyumlar ve cipso.",
+    "fiyat": 2350,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v05.jpg",
+    "durum": "aktif",
+    "sira": 47
+  },
+  {
+    "id": "v06",
+    "sayfa": "cesit",
+    "ad": "Lilyum Cam Vazo",
+    "acik": "Cam vazoda kokulu pembe lilyumlar.",
+    "fiyat": 2150,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v06.jpg",
+    "durum": "aktif",
+    "sira": 48
+  },
+  {
+    "id": "v07",
+    "sayfa": "cesit",
+    "ad": "Bordo Laleler",
+    "acik": "İnce cam vazoda koyu kırmızı laleler.",
+    "fiyat": 1850,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v07.jpg",
+    "durum": "aktif",
+    "sira": 49
+  },
+  {
+    "id": "v08",
+    "sayfa": "cesit",
+    "ad": "Ortanca Vazosu",
+    "acik": "Mavi ve beyaz ortancalar, seramik vazoda.",
+    "fiyat": 2450,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v08.jpg",
+    "durum": "aktif",
+    "sira": 50
+  },
+  {
+    "id": "v09",
+    "sayfa": "cesit",
+    "ad": "Karanfil Vazosu",
+    "acik": "Pembe kenarlı karanfiller, beyaz vazoda.",
+    "fiyat": 1450,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/vazo/v09.jpg",
+    "durum": "aktif",
+    "sira": 51
+  },
+  {
+    "id": "y01",
+    "sayfa": "yapay",
+    "ad": "Kırmızı Kokina Vazosu",
+    "acik": "Kırmızı kokina dalları ve yeşillik, cam vazoda.",
+    "fiyat": 1450,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/yapay/y01.webp",
+    "durum": "aktif",
+    "sira": 52
+  },
+  {
+    "id": "y02",
+    "sayfa": "yapay",
+    "ad": "Pudra Lale Demeti",
+    "acik": "Yapay pembe laleler, cipso ve tül sargı.",
+    "fiyat": 950,
+    "etiket": [
+      "demet"
+    ],
+    "gorsel": "img/yapay/y02.jpg",
+    "durum": "aktif",
+    "sira": 53
+  },
+  {
+    "id": "y03",
+    "sayfa": "yapay",
+    "ad": "Sarı Frangipani Vazosu",
+    "acik": "Sarı-beyaz frangipaniler, seramik vazoda.",
+    "fiyat": 1950,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/yapay/y03.jpg",
+    "durum": "aktif",
+    "sira": 54
+  },
+  {
+    "id": "y04",
+    "sayfa": "yapay",
+    "ad": "Pembe Antoryum",
+    "acik": "Islak dokulu pembe antoryumlar, cam vazoda.",
+    "fiyat": 1650,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/yapay/y04.jpg",
+    "durum": "aktif",
+    "sira": 55
+  },
+  {
+    "id": "y05",
+    "sayfa": "yapay",
+    "ad": "Pembe Gül Demeti",
+    "acik": "Islak dokulu, gerçeğinden ayırt edilemeyen pembe güller.",
+    "fiyat": 750,
+    "etiket": [
+      "demet"
+    ],
+    "gorsel": "img/yapay/y05.jpg",
+    "durum": "aktif",
+    "sira": 56
+  },
+  {
+    "id": "y06",
+    "sayfa": "yapay",
+    "ad": "Beyaz Manolya Vazosu",
+    "acik": "Kar beyazı manolyalar, seramik vazoda.",
+    "fiyat": 2250,
+    "etiket": [
+      "vazo"
+    ],
+    "gorsel": "img/yapay/y06.jpg",
+    "durum": "aktif",
+    "sira": 57
+  },
+  {
+    "ad": "Papatya Zarafeti",
+    "acik": "",
+    "sayfa": "canli",
+    "fiyat": 560,
+    "durum": "aktif",
+    "gorsel": "img/yukleme/mxrq6kda1fa6fd69.jpg",
+    "etiket": [
+      "neseli"
+    ],
+    "id": "umxrq6mx5e7ff",
+    "sira": 58
+  }
+]

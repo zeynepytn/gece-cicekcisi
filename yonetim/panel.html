@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Atölye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --zemin: #FAF6F1; --kart: #F2ECE4; --cizgi: #E5DDD3; --murekkep: #2C221E; --gri: #6E6259; --bordo: #5C2A35;
+      --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--zemin); color: var(--murekkep); font-family: var(--sans); font-size: 15px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+
+    /* Giriş */
+    .giris { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .giris form { width: min(360px, 100%); text-align: center; }
+    .giris .etk { font-size: 11px; letter-spacing: .3em; color: var(--gri); }
+    .giris h1 { font-family: var(--serif); font-weight: 500; font-size: 40px; margin: 10px 0 6px; }
+    .giris p { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--gri); margin-bottom: 28px; }
+    .giris input { width: 100%; text-align: center; letter-spacing: .4em; font-size: 20px; padding: 14px; border: 1px solid var(--cizgi); border-radius: 12px; background: #fff; outline: none; }
+    .giris input:focus { border-color: var(--bordo); }
+    .giris .btn { width: 100%; margin-top: 14px; }
+    .hata { color: #9B2C2C; font-size: 13px; min-height: 18px; margin-top: 10px; }
+
+    /* Düğmeler */
+    .btn { border: 0; cursor: pointer; border-radius: 999px; padding: 12px 22px; font-weight: 500; font-size: 14px; background: var(--murekkep); color: var(--zemin); transition: opacity .2s; }
+    .btn:hover { opacity: .88; }
+    .btn:disabled { opacity: .5; cursor: wait; }
+    .btn.ince { background: transparent; color: var(--murekkep); border: 1px solid var(--cizgi); }
+    .btn.kucuk { padding: 7px 14px; font-size: 13px; }
+    .btn.sil { background: transparent; color: #9B2C2C; border: 1px solid #E8CFCF; }
+
+    /* Üst çubuk */
+    header { position: sticky; top: 0; z-index: 5; background: rgba(250, 246, 241, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--cizgi); }
+    .ust { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ust h1 { font-family: var(--serif); font-weight: 500; font-size: 26px; }
+    .sekmeler { max-width: 960px; margin: 0 auto; padding: 0 20px; display: flex; gap: 22px; }
+    .sekmeler button { background: none; border: 0; cursor: pointer; padding: 10px 0 12px; font-size: 12px; letter-spacing: .18em; color: var(--gri); border-bottom: 2px solid transparent; }
+    .sekmeler button.aktif { color: var(--murekkep); border-color: var(--murekkep); }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 20px 80px; }
+
+    /* Ürün listesi */
+    .araclar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .araclar select, .araclar input { padding: 10px 12px; border: 1px solid var(--cizgi); border-radius: 10px; background: #fff; outline: none; }
+    .araclar input { flex: 1; min-width: 160px; }
+    .araclar .btn { margin-left: auto; }
+    .sayac { font-size: 13px; color: var(--gri); margin-bottom: 10px; }
+    .liste { display: grid; gap: 10px; }
+    .satir { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 10px; }
+    .satir img { width: 64px; height: 70px; object-fit: cover; border-radius: 10px; background: var(--cizgi); display: block; }
+    .satir h3 { font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.15; }
+    .satir .bilgi { font-size: 13px; color: var(--gri); margin-top: 3px; }
+    .rozet { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--cizgi); margin-top: 6px; }
+    .rozet.tukendi { color: #9B2C2C; border-color: #E8CFCF; }
+    .satir-sag { display: flex; align-items: center; gap: 8px; }
+    .anahtar { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gri); cursor: pointer; user-select: none; }
+    .anahtar input { appearance: none; width: 40px; height: 22px; border-radius: 999px; background: #CFC6BB; position: relative; cursor: pointer; transition: background .2s; }
+    .anahtar input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+    .anahtar input:checked { background: var(--bordo); }
+    .anahtar input:checked::after { transform: translateX(18px); }
+    .tukendi-satir { opacity: .62; }
+    .bos { text-align: center; padding: 48px 0; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--gri); }
+
+    /* Form (alt panel) */
+    .perde { position: fixed; inset: 0; background: rgba(36, 28, 25, .45); z-index: 20; display: flex; justify-content: center; align-items: flex-end; }
+    .form { background: var(--zemin); width: min(640px, 100%); max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 22px 20px 28px; }
+    @media (min-width: 700px) { .perde { align-items: center; } .form { border-radius: 20px; } }
+    .form h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin-bottom: 16px; }
+    .alan { margin-bottom: 14px; }
+    .alan label, .alan .lbl { display: block; font-size: 12px; letter-spacing: .08em; color: var(--gri); margin-bottom: 6px; }
+    .alan input[type=text], .alan input[type=number], .alan input[type=tel], .alan input[type=password], .alan select, .alan textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--cizgi); border-radius: 10px; background: #fff; outline: none;
+    }
+    .alan input:focus, .alan select:focus, .alan textarea:focus { border-color: var(--bordo); }
+    .alan textarea { resize: vertical; min-height: 64px; line-height: 1.4; }
+    .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .etiketler { display: flex; flex-wrap: wrap; gap: 8px; }
+    .etiketler label { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 6px 10px; border: 1px solid var(--cizgi); border-radius: 999px; background: #fff; cursor: pointer; letter-spacing: 0; color: var(--murekkep); margin: 0; }
+    .gorsel-alan { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: start; }
+    .onizleme { width: 120px; aspect-ratio: 10 / 11; border-radius: 16px; overflow: hidden; background: var(--kart); border: 1px solid var(--cizgi); }
+    .onizleme img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yukle { display: inline-block; cursor: pointer; margin-bottom: 8px; }
+    .yukle input { display: none; }
+    .not { font-size: 12px; color: var(--gri); margin-top: 4px; }
+    .form-alt { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+    /* Ayarlar */
+    .kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .kutu h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin-bottom: 14px; }
+
+    .bildirim { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--murekkep); color: var(--zemin); padding: 11px 18px; border-radius: 999px; font-size: 14px; z-index: 30; opacity: 0; transition: opacity .25s; pointer-events: none; }
+    .bildirim.goster { opacity: 1; }
+
+    @media (max-width: 560px) {
+      .satir { grid-template-columns: 56px 1fr; }
+      .satir img { width: 56px; height: 62px; }
+      .satir-sag { grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--cizgi); padding-top: 8px; }
+      .iki { grid-template-columns: 1fr; }
+      .araclar .btn { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Giriş ekranı -->
+  <section class="giris" id="girisEkrani" hidden>
+    <form id="girisForm" autocomplete="off">
+      <span class="etk">GECE ÇİÇEKÇİSİ</span>
+      <h1>Atölye</h1>
+      <p>Devam etmek için e-postanızı ve PIN'inizi girin.</p>
+      <input type="email" id="girisEposta" autocomplete="username" placeholder="e-posta adresiniz" style="letter-spacing:0;font-size:16px;margin-bottom:10px" />
+      <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required />
+      <button class="btn" type="submit">Giriş Yap</button>
+      <div class="hata" id="girisHata"></div>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <div id="panel" hidden>
+    <header>
+      <div class="ust">
+        <h1>Atölye Paneli</h1>
+        <div style="display:flex;gap:8px">
+          <a class="btn ince kucuk" href="/" target="_blank" rel="noopener" style="text-decoration:none">Siteyi Gör</a>
+          <button class="btn ince kucuk" id="cikis">Çıkış Yap</button>
+        </div>
+      </div>
+      <nav class="sekmeler">
+        <button class="aktif" data-bolum="urunler">ÜRÜNLER</button>
+        <button data-bolum="ayarlar">İLETİŞİM &amp; AYARLAR</button>
+        <button data-bolum="yetkililer">YETKİLİLER</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="bolum-urunler">
+        <div class="araclar">
+          <select id="filtreSayfa"><option value="">Tüm kategoriler</option></select>
+          <input type="search" id="ara" placeholder="Ürün ara…" />
+          <button class="btn" id="yeniUrun">+ Yeni Ürün</button>
+        </div>
+        <div class="sayac" id="sayac"></div>
+        <div class="liste" id="liste"></div>
+      </section>
+
+      <section id="bolum-ayarlar" hidden>
+        <form class="kutu" id="ayarForm">
+          <h2>İletişim &amp; Teslimat</h2>
+          <div class="alan"><label for="aTel">WhatsApp / Telefon</label><input type="tel" id="aTel" required /></div>
+          <div class="alan"><label for="aIg">Instagram kullanıcı adı</label><input type="text" id="aIg" placeholder="zeynepytn" /></div>
+          <div class="alan"><label for="aDuyuru">Teslimat duyurusu (alt bilgide görünür)</label><textarea id="aDuyuru" maxlength="240"></textarea></div>
+          <button class="btn" type="submit">Kaydet</button>
+        </form>
+      </section>
+
+      <section id="bolum-yetkililer" hidden>
+        <div class="kutu uyari" id="epostaUyari" hidden>
+          <h2>E-postanızı belirleyin</h2>
+          <p class="not" style="font-size:14px;margin-bottom:12px">Sahip hesabınızın henüz e-postası yok. Belirledikten sonra panele e-posta + PIN ile girilecek.</p>
+        </div>
+        <form class="kutu" id="hesapForm">
+          <h2>Hesabım</h2>
+          <div class="alan"><label for="hEposta">E-posta</label><input type="email" id="hEposta" required /></div>
+          <button class="btn" type="submit">E-postayı Kaydet</button>
+        </form>
+        <form class="kutu" id="pinForm" autocomplete="off">
+          <h2>PIN Değiştir</h2>
+          <div class="iki">
+            <div class="alan"><label for="pEski">Mevcut PIN</label><input type="password" id="pEski" required /></div>
+            <div class="alan"><label for="pYeni">Yeni PIN (en az 4 karakter)</label><input type="password" id="pYeni" minlength="4" required /></div>
+          </div>
+          <button class="btn" type="submit">PIN'i Güncelle</button>
+        </form>
+        <div class="kutu" id="yetkiliKutu" hidden>
+          <h2>Panele Erişebilenler</h2>
+          <div class="liste" id="yetkiliListe" style="margin-bottom:18px"></div>
+          <form id="yetkiliForm" autocomplete="off">
+            <div class="iki">
+              <div class="alan"><label for="yEposta">Yeni yetkili e-postası</label><input type="email" id="yEposta" required /></div>
+              <div class="alan"><label for="yPin">Bu kişinin PIN'i (en az 4 karakter)</label><input type="text" id="yPin" minlength="4" required /></div>
+            </div>
+            <button class="btn" type="submit">Yetki Ver</button>
+            <p class="not">Yetkili, panele bu e-posta ve PIN ile girer; PIN'i kendisine siz iletin. Yetkiyi kaldırdığınızda açık oturumu da anında kapanır.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ürün formu -->
+  <div class="perde" id="perde" hidden>
+    <form class="form" id="urunForm">
+      <h2 id="formBaslik">Yeni Ürün</h2>
+      <div class="alan"><label for="fAd">Başlık</label><input type="text" id="fAd" maxlength="80" placeholder="Kırmızı Gül Vazo Aranjmanı" required /></div>
+      <div class="alan"><label for="fAcik">Kısa şiirsel açıklama (2 satır)</label><textarea id="fAcik" rows="2" maxlength="220"></textarea></div>
+      <div class="iki">
+        <div class="alan"><label for="fSayfa">Kategori</label><select id="fSayfa"></select></div>
+        <div class="alan"><label for="fFiyat">Fiyat (₺)</label><input type="number" id="fFiyat" min="0" step="10" required /></div>
+      </div>
+      <div class="alan"><span class="lbl">Alt kategoriler</span><div class="etiketler" id="fEtiket"></div></div>
+      <div class="alan">
+        <span class="lbl">Görsel</span>
+        <div class="gorsel-alan">
+          <div class="onizleme"><img id="fOnizleme" alt="" /></div>
+          <div>
+            <label class="btn ince kucuk yukle">Fotoğraf yükle<input type="file" id="fDosya" accept="image/jpeg,image/png,image/webp" /></label>
+            <input type="text" id="fGorsel" placeholder="ya da görsel adresi (https://…)" required />
+            <div class="not" id="yukleNot">Fotoğraf sitede 16px yuvarlak köşeli dikey çerçevede görünür.</div>
+          </div>
+        </div>
+      </div>
+      <div class="alan">
+        <label for="fDurum">Durum</label>
+        <select id="fDurum">
+          <option value="aktif">Aktif (Sipariş için yaz →)</option>
+          <option value="incele">Buketi incele →</option>
+          <option value="siparis">Sipariş üzerine hazırlanır</option>
+          <option value="tukendi">Tükendi (Yakında tekrar)</option>
+        </select>
+      </div>
+      <div class="hata" id="formHata"></div>
+      <div class="form-alt">
+        <button class="btn ince" type="button" id="vazgec">Vazgeç</button>
+        <button class="btn" type="submit" id="kaydet">Kaydet</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="bildirim" id="bildirim"></div>
+
+  <script>
+    const SAYFALAR = {
+      canli:  { ad: "Taze Buketler (Canlı Çiçekler)", etiket: { gul: "Gül Buketleri", lale: "Lale Buketleri", romantik: "Romantik & Pastel", gece: "Gece Sürprizleri", neseli: "Neşeli & Renkli" } },
+      cesit:  { ad: "Saksı & Vazo Aranjmanları (Çiçek Çeşitleri)", etiket: { tekdal: "Tek Dal Çiçekler", vazo: "Vazo Aranjmanları" } },
+      yapay:  { ad: "Kalıcı Seçki (Yapay)", etiket: { vazo: "Vazoda", demet: "Demetler" } },
+      gelin:  { ad: "Gelin & Tören", etiket: { buket: "Gelin Buketleri", yaka: "Yaka Çiçekleri", nikah: "Nikâh & Nişan" } },
+      hediye: { ad: "Hediyelikler", etiket: { pelus: "Peluş & Çiçek", kutu: "Kutuda Hediye", cikolata: "Çikolatalı", jest: "Küçük Jestler" } },
+    };
+    const DURUM_AD = { aktif: "Aktif", incele: "Buketi incele", siparis: "Sipariş üzerine", tukendi: "Tükendi" };
+    const $ = (id) => document.getElementById(id);
+    const kacis = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const tl = (n) => Number(n).toLocaleString("tr-TR") + " ₺";
+    let urunler = [], duzenlenen = null;
+
+    async function istek(yol, yontem = "GET", veri) {
+      const y = await fetch(yol, {
+        method: yontem, credentials: "same-origin",
+        headers: veri !== undefined ? { "Content-Type": "application/json", "X-Atolye": "1" } : { "X-Atolye": "1" },
+        body: veri !== undefined ? JSON.stringify(veri) : undefined,
+      });
+      const j = await y.json().catch(() => ({}));
+      if (y.status === 401 && yol !== "/api/giris") { girisGoster(); throw new Error("Oturum sona erdi."); }
+      if (!y.ok) throw new Error(j.hata || "Bir şeyler ters gitti.");
+      return j;
+    }
+    function bildir(m) { const b = $("bildirim"); b.textContent = m; b.classList.add("goster"); clearTimeout(bildir.t); bildir.t = setTimeout(() => b.classList.remove("goster"), 2200); }
+
+    /* ---- Giriş / çıkış ---- */
+    function girisGoster() { $("panel").hidden = true; $("perde").hidden = true; $("girisEkrani").hidden = false; $("pin").focus(); }
+    async function panelGoster() {
+      $("girisEkrani").hidden = true; $("panel").hidden = false;
+      hesap = await istek("/api/oturum"); hesapCiz();
+      await Promise.all([urunleriYukle(), ayarlariYukle()]);
+    }
+    $("girisForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); $("girisHata").textContent = "";
+      try { await istek("/api/giris", "POST", { eposta: $("girisEposta").value, pin: $("pin").value }); $("pin").value = ""; panelGoster(); }
+      catch (h) { $("girisHata").textContent = h.message; }
+    });
+    $("cikis").addEventListener("click", async () => { try { await istek("/api/cikis", "POST", {}); } catch {} girisGoster(); });
+
+    /* ---- Sekmeler ---- */
+    document.querySelectorAll(".sekmeler button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".sekmeler button").forEach((d) => d.classList.toggle("aktif", d === b));
+      $("bolum-urunler").hidden = b.dataset.bolum !== "urunler";
+      $("bolum-ayarlar").hidden = b.dataset.bolum !== "ayarlar";
+      $("bolum-yetkililer").hidden = b.dataset.bolum !== "yetkililer";
+    }));
+
+    /* ---- Hesap & yetkililer ---- */
+    let hesap = {};
+    function hesapCiz() {
+      $("hEposta").value = hesap.eposta || "";
+      $("epostaUyari").hidden = !(hesap.sahip && !hesap.eposta);
+      $("yetkiliKutu").hidden = !hesap.sahip;
+      if (hesap.sahip) yetkilileriYukle();
+    }
+    async function yetkilileriYukle() {
+      const l = await istek("/api/yetkililer");
+      $("yetkiliListe").innerHTML = l.map((k) => `
+        <div class="satir" style="grid-template-columns:1fr auto" data-id="${kacis(k.id)}">
+          <div><h3 style="font-family:var(--sans);font-size:15px;font-weight:500">${kacis(k.eposta || "(e-posta belirlenmedi)")}</h3>
+          <span class="rozet">${k.sahip ? "Sahip" : "Yetkili"}</span></div>
+          ${k.sahip ? "" : `<button class="btn sil kucuk" data-yetki-sil="${kacis(k.id)}">Yetkiyi Kaldır</button>`}
+        </div>`).join("");
+    }
+    $("yetkiliListe").addEventListener("click", async (e) => {
+      const id = e.target.dataset?.yetkiSil; if (!id) return;
+      const ad = e.target.closest(".satir").querySelector("h3").textContent;
+      if (!confirm(`${ad} için panel yetkisi kaldırılsın mı?`)) return;
+      try { await istek(`/api/yetkililer/${encodeURIComponent(id)}`, "DELETE"); yetkilileriYukle(); bildir("Yetki kaldırıldı."); }
+      catch (h) { bildir(h.message); }
+    });
+    $("yetkiliForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try { await istek("/api/yetkililer", "POST", { eposta: $("yEposta").value, pin: $("yPin").value }); e.target.reset(); yetkilileriYukle(); bildir("Yetki verildi."); }
+      catch (h) { bildir(h.message); }
+    });
+    $("hesapForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try { hesap = { ...hesap, ...(await istek("/api/hesap", "PUT", { eposta: $("hEposta").value })) }; hesapCiz(); bildir("E-posta kaydedildi."); }
+      catch (h) { bildir(h.message); }
+    });
+
+    /* ---- Ürünler ---- */
+    for (const [k, s] of Object.entries(SAYFALAR)) {
+      $("filtreSayfa").insertAdjacentHTML("beforeend", `<option value="${k}">${kacis(s.ad)}</option>`);
+      $("fSayfa").insertAdjacentHTML("beforeend", `<option value="${k}">${kacis(s.ad)}</option>`);
+    }
+    async function urunleriYukle() { urunler = await istek("/api/urunler"); listeCiz(); }
+    function listeCiz() {
+      const f = $("filtreSayfa").value, q = $("ara").value.trim().toLocaleLowerCase("tr");
+      const l = urunler.filter((u) => (!f || u.sayfa === f) && (!q || u.ad.toLocaleLowerCase("tr").includes(q)));
+      $("sayac").textContent = `${l.length} ürün`;
+      if (!l.length) { $("liste").innerHTML = `<div class="bos">Bu seçimde ürün yok.</div>`; return; }
+      $("liste").innerHTML = l.map((u) => `
+        <div class="satir ${u.durum === "tukendi" ? "tukendi-satir" : ""}" data-id="${kacis(u.id)}">
+          <img src="${kacis(u.gorsel.startsWith("http") ? u.gorsel : "/" + u.gorsel)}" alt="" loading="lazy" />
+          <div>
+            <h3>${kacis(u.ad)}</h3>
+            <div class="bilgi">${kacis(SAYFALAR[u.sayfa]?.ad || u.sayfa)} · ${tl(u.fiyat)}</div>
+            <span class="rozet ${u.durum}">${DURUM_AD[u.durum]}</span>
+          </div>
+          <div class="satir-sag">
+            <label class="anahtar"><input type="checkbox" data-islem="durum" ${u.durum !== "tukendi" ? "checked" : ""} /><span>${u.durum !== "tukendi" ? "Aktif" : "Tükendi"}</span></label>
+            <span style="display:flex;gap:6px">
+              <button class="btn ince kucuk" data-islem="duzenle">Düzenle</button>
+              <button class="btn sil kucuk" data-islem="sil">Sil</button>
+            </span>
+          </div>
+        </div>`).join("");
+    }
+    $("filtreSayfa").addEventListener("change", listeCiz);
+    $("ara").addEventListener("input", listeCiz);
+
+    $("liste").addEventListener("click", async (e) => {
+      const islem = e.target.dataset?.islem; if (!islem || islem === "durum") return;
+      const u = urunler.find((x) => x.id === e.target.closest(".satir").dataset.id);
+      if (islem === "duzenle") formAc(u);
+      if (islem === "sil" && confirm(`"${u.ad}" silinsin mi? Bu işlem geri alınamaz.`)) {
+        try { await istek(`/api/urunler/${encodeURIComponent(u.id)}`, "DELETE"); urunler = urunler.filter((x) => x !== u); listeCiz(); bildir("Ürün silindi."); }
+        catch (h) { bildir(h.message); }
+      }
+    });
+    $("liste").addEventListener("change", async (e) => {
+      if (e.target.dataset.islem !== "durum") return;
+      const u = urunler.find((x) => x.id === e.target.closest(".satir").dataset.id);
+      const durum = e.target.checked ? "aktif" : "tukendi";
+      try { Object.assign(u, await istek(`/api/urunler/${encodeURIComponent(u.id)}/durum`, "PATCH", { durum })); listeCiz(); bildir(durum === "aktif" ? "Aktif edildi." : "Tükendi olarak işaretlendi."); }
+      catch (h) { e.target.checked = !e.target.checked; bildir(h.message); }
+    });
+
+    /* ---- Form ---- */
+    function etiketCiz(sayfa, secili = []) {
+      $("fEtiket").innerHTML = Object.entries(SAYFALAR[sayfa].etiket).map(([k, a]) =>
+        `<label><input type="checkbox" value="${k}" ${secili.includes(k) ? "checked" : ""} />${kacis(a)}</label>`).join("");
+    }
+    function onizle() { const g = $("fGorsel").value.trim(); $("fOnizleme").src = g ? (g.startsWith("http") ? g : "/" + g) : ""; }
+    function formAc(u) {
+      duzenlenen = u || null;
+      $("formBaslik").textContent = u ? "Ürünü Düzenle" : "Yeni Ürün";
+      $("fAd").value = u?.ad || ""; $("fAcik").value = u?.acik || "";
+      $("fSayfa").value = u?.sayfa || $("filtreSayfa").value || "canli";
+      $("fFiyat").value = u?.fiyat ?? ""; $("fGorsel").value = u?.gorsel || ""; $("fDurum").value = u?.durum || "aktif";
+      $("formHata").textContent = ""; $("fDosya").value = "";
+      etiketCiz($("fSayfa").value, u?.etiket || []); onizle();
+      $("perde").hidden = false; $("fAd").focus();
+    }
+    function formKapat() { $("perde").hidden = true; duzenlenen = null; }
+    $("yeniUrun").addEventListener("click", () => formAc());
+    $("vazgec").addEventListener("click", formKapat);
+    $("perde").addEventListener("click", (e) => { if (e.target === $("perde")) formKapat(); });
+    $("fSayfa").addEventListener("change", () => etiketCiz($("fSayfa").value));
+    $("fGorsel").addEventListener("input", onizle);
+
+    /* Yazarken otomatik büyük harf (Türkçe: i → İ) — imleç yerinde kalır */
+    function buyukHarf(alan, kural) {
+      alan.addEventListener("input", () => {
+        const eski = alan.value, yeni = eski.replace(kural, (m, on, h) => on + h.toLocaleUpperCase("tr"));
+        if (yeni === eski) return;
+        const [b, s] = [alan.selectionStart, alan.selectionEnd];
+        alan.value = yeni; alan.setSelectionRange(b, s);
+      });
+    }
+    buyukHarf($("fAd"), /(^|\s)(\p{Ll})/gu);            // başlık: her kelime büyük harfle
+    buyukHarf($("fAcik"), /(^\s*|\.\s+)(\p{Ll})/gu);    // açıklama: baştaki ve noktadan sonraki kelime
+
+    // Fotoğrafı tarayıcıda küçültüp (en fazla 1600px) yükler
+    $("fDosya").addEventListener("change", async () => {
+      const dosya = $("fDosya").files[0]; if (!dosya) return;
+      $("yukleNot").textContent = "Yükleniyor…"; $("kaydet").disabled = true;
+      try {
+        const bmp = await createImageBitmap(dosya);
+        const o = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+        const c = document.createElement("canvas"); c.width = Math.round(bmp.width * o); c.height = Math.round(bmp.height * o);
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        const { gorsel } = await istek("/api/yukle", "POST", { veri: c.toDataURL("image/jpeg", 0.86) });
+        $("fGorsel").value = gorsel; onizle(); $("yukleNot").textContent = "Fotoğraf yüklendi.";
+      } catch (h) { $("yukleNot").textContent = h.message || "Yüklenemedi."; }
+      $("kaydet").disabled = false;
+    });
+
+    $("urunForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); $("formHata").textContent = ""; $("kaydet").disabled = true;
+      const veri = {
+        ad: $("fAd").value, acik: $("fAcik").value, sayfa: $("fSayfa").value, fiyat: Number($("fFiyat").value),
+        gorsel: $("fGorsel").value.trim().replace(/^\//, ""), durum: $("fDurum").value,
+        etiket: [...$("fEtiket").querySelectorAll("input:checked")].map((i) => i.value),
+      };
+      try {
+        if (duzenlenen) Object.assign(duzenlenen, await istek(`/api/urunler/${encodeURIComponent(duzenlenen.id)}`, "PUT", veri));
+        else urunler.push(await istek("/api/urunler", "POST", veri));
+        listeCiz(); formKapat(); bildir("Kaydedildi.");
+      } catch (h) { $("formHata").textContent = h.message; }
+      $("kaydet").disabled = false;
+    });
+
+    /* ---- Ayarlar ---- */
+    async function ayarlariYukle() {
+      const a = await istek("/api/ayarlar");
+      $("aTel").value = a.telefon || ""; $("aIg").value = a.instagram || ""; $("aDuyuru").value = a.duyuru || "";
+    }
+    $("ayarForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try { await istek("/api/ayarlar", "PUT", { telefon: $("aTel").value, instagram: $("aIg").value, duyuru: $("aDuyuru").value }); bildir("Ayarlar kaydedildi."); }
+      catch (h) { bildir(h.message); }
+    });
+    $("pinForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try { await istek("/api/pin", "PUT", { eski: $("pEski").value, yeni: $("pYeni").value }); e.target.reset(); bildir("PIN güncellendi."); }
+      catch (h) { bildir(h.message); }
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("perde").hidden) formKapat(); });
+
+    /* ---- Başlat ---- */
+    fetch("/api/oturum", { credentials: "same-origin" }).then((y) => y.json()).then((o) => (o.giris ? panelGoster() : girisGoster())).catch(girisGoster);
+  </script>
+</body>
+</html>
